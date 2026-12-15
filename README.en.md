@@ -21,6 +21,7 @@ It connects everything from shaping an idea through implementation, browser test
 - **Parallel resolution with subagents**: Distribute independent tasks to subagents, then have the lead agent integrate and verify their work
 - **Real browser testing**: Use the in-app browser to click, type, check network and console errors, and inspect responsive layouts
 - **Opt-in completion gate**: In repositories that adopted a verification policy, execute a reviewed commit's mandatory checks and block completion for failed, missing, expired, or source-stale evidence. Other repositories complete after recording the project's own check results
+- **Evaluation brief**: After a feature is implemented, write a self-contained instruction that an independent evaluator agent, which has not seen the conversation, can follow as written. Whether to hand it off is left to the user or to an orchestrator such as Agent Deck
 - **Run-state recovery**: Preserve progress in `.hehehe/runs/` and resume from the point of interruption
 - **Repository knowledge system**: Automatically initialize, synchronize, and verify a short `AGENTS.md`, indexed project docs, architecture maps, and source fingerprints
 - **Drift and garbage collection**: Periodically audit churn, size, and structural drift, prove deletion candidates, and prepare one focused maintenance change or PR

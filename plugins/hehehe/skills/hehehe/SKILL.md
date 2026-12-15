@@ -43,7 +43,7 @@ A small one-off fix needs no pipeline: make the change, run the check that cover
 
 `hehehe:resume` is the single owner of the task lifecycle. Use it before new non-trivial code work. It defines the task branch and worktree decision, run state under `.hehehe/runs/<run-id>/`, the verification policy that gates completion, integrated local delivery, and release handoff. Other skills refer to it instead of repeating those rules; when they conflict with a summary elsewhere, `hehehe:resume` wins.
 
-Pipeline state lives in `.hehehe/`. Run artifacts (`state.json`, `done-criteria.md`, `build-log.md`, `checks.md`, `claude-review.md`, `final-report.md`) belong to the active run directory. Keep them concise; they are coordination artifacts, not documentation dumps. Preserve legacy singleton `.hehehe/*.md` files as history and do not append new runs to them.
+Pipeline state lives in `.hehehe/`. Run artifacts (`state.json`, `done-criteria.md`, `build-log.md`, `checks.md`, `claude-review.md`, `evaluation-brief.md`, `final-report.md`) belong to the active run directory. Keep them concise; they are coordination artifacts, not documentation dumps. Preserve legacy singleton `.hehehe/*.md` files as history and do not append new runs to them.
 
 Never relax, delete, or skip a required check to make a task pass, and never treat AI-authored pass claims as completion evidence. The trusted completion gate applies only where a repository has adopted a verification policy; elsewhere the project's own checks, actually run and recorded, are the verification.
 
