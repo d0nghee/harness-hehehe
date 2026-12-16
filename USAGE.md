@@ -145,7 +145,10 @@ hehehe 워크플로우는 프로젝트 안에 `.hehehe/` 폴더를 사용할 수
 .hehehe/knowledge.json
 .hehehe/runs/<run-id>/state.json
 .hehehe/runs/<run-id>/experience.json
+.hehehe/runs/<run-id>/evaluation-brief.md
 ```
+
+`evaluation-brief.md`는 평가지시서입니다. `full-resolve`가 기능 구현과 자체 검토를 마친 뒤, 대화 내용을 보지 못한 독립 평가 에이전트가 이 문서만 읽고 평가할 수 있도록 작성합니다. 평가 대상과 커밋, 권한, 실행 방법, 완료 기준에서 뽑은 평가 항목, 이미 실행한 검증, 알려진 한계, 보고 형식을 담습니다. 하네스는 작성까지만 하고, 평가를 맡길지와 누구에게 맡길지는 사용자나 Agent Deck 같은 조율 도구가 정합니다. 문서만 바꾸거나 한 줄 고치는 작업에서는 쓰지 않습니다.
 
 유지 대상 저장소의 장기 지식은 루트 `AGENTS.md`, `docs/README.md`, `docs/architecture/overview.md`를 공통 기준으로 사용합니다. 실제로 존재하는 관심사만 세부 문서로 추가하며 빈 문서를 기계적으로 만들지 않습니다.
 

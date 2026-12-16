@@ -82,6 +82,7 @@ Complete only when:
 - required checks pass or environment blockers are documented with evidence
 - UI work has browser validation when available
 - every done criterion has a verified result
+- for feature work, the lead has written the evaluation brief for the integrated result as described in `hehehe:full-resolve`; workers do not write their own
 - temporary coordination artifacts are cleaned up
 - the final response identifies implemented work, verification, and remaining risk
 
