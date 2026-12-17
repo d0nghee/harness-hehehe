@@ -5,17 +5,19 @@ description: Select a Lite, Standard, or Strict project profile and measure non-
 
 # hehehe:architecture-metrics
 
+For High Risk application review, run the installed architecture-metrics script `node <scripts>/project-profile.mjs --project <root> --json --review backend` (use `frontend` or `both` as applicable). Read the returned guidance. Cite each skill and its SHA-256 prefix, the reviewed revision or diff, and a concrete file/line showing how the boundary behaves. A digest identifies the guidance only. If the profile checkout differs from the review target, verify applicability or mark it unverified. Missing guidance or code evidence means unverified.
+
 Select the project profile first, then score each changed architectural unit such as a feature, package, or module. The project profile score and the change coupling score are separate measurements. Do not average changed units; report the highest coupling score so one hotspot cannot hide inside a broad diff.
 
 ## Project Profile
 
-Resolve `scripts/project-profile.mjs` relative to this `SKILL.md`. For non-trivial application work, run:
+Resolve `scripts/project-profile.mjs` relative to this `SKILL.md`. For a read-only review, omit `--write` and use the JSON returned for the reviewed revision. Do not modify the checkout. For implementation work, run:
 
 ```text
 node <resolved-script-path> --project <project-root> --write --json
 ```
 
-Read `.hehehe/architecture-profile.json` and use its `selected_profile` and `coupling_thresholds`. The scanner scores security/data risk, domain complexity, integration complexity, operational risk, and collaboration pressure from `0-2` each:
+For write mode verify the new `.hehehe/architecture-profile.json` matches the CLI output. In either mode require a successful exit and parseable report before using its `selected_profile` and `coupling_thresholds`. The scanner scores security/data risk, domain complexity, integration complexity, operational risk, and collaboration pressure from `0-2` each:
 
 - `0-3`: Lite
 - `4-6`: Standard

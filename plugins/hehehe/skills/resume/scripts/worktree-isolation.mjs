@@ -5,10 +5,10 @@ import crypto from "node:crypto";
 import { lstat, readdir, realpath } from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
+import { existsSync, realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const execFileAsync = promisify(execFile);
-const scriptPath = fileURLToPath(import.meta.url);
 
 function fail(message) {
   throw new Error(message);
@@ -407,7 +407,12 @@ export async function runCli(argv = process.argv.slice(2)) {
   return result;
 }
 
-if (path.resolve(process.argv[1] ?? "") === path.resolve(scriptPath)) {
+// Node 20 lacks import.meta.main. A plugin directory may be a symlink.
+const isCliEntry = import.meta.main ?? Boolean(
+  process.argv[1] && existsSync(process.argv[1])
+  && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)),
+);
+if (isCliEntry) {
   runCli().catch((error) => {
     console.error(`worktree-isolation failed: ${error.message}`);
     process.exitCode = 1;

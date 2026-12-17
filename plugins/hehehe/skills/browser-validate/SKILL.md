@@ -30,6 +30,6 @@ Apply the zero-install default from `hehehe:observability`; browser tooling is s
 
 ## Reporting
 
-Record results in the active run's `checks.md`, or `.hehehe/BROWSER-RESULTS.md` only when no run exists. Include the URL and route, actions performed, desktop/mobile coverage when relevant, console and network findings, screenshots, pass/fail status, and remaining manual QA.
+Record results in the active run's `checks.md`. Without an active run, report directly in the final answer, including blocked checks. Create a separate file only when the user or repository explicitly requires one. Include the URL and route, actions performed, desktop/mobile coverage when relevant, console and network findings, screenshots, pass/fail status, and remaining manual QA.
 
 If no browser run is possible, state the blocker clearly and fall back to build or typecheck evidence only after explaining the gap.

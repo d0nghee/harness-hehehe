@@ -58,3 +58,7 @@ If plugin-directory rollback fails, preserve the backup path reported in the err
 Repository-knowledge checks use checkout-independent UTF-8 text fingerprints while retaining exact binary bytes and real-content change detection. After upgrading an old CRLF-based record, semantically inspect the document and explicitly re-record once; never refresh solely to suppress a stale result. Subsequent LF/CRLF checkouts of the same source require no record rewrite. When a cancellation test snapshots a real Git fixture, disable its automatic maintenance and GC before committing so transient Git lock files do not cause false changes; retain the Git-history and user-file preservation assertions.
 
 Browser diagnosis recognizes computer-use and legacy browser provider skills. A skill installed on disk does not guarantee live tools in the current chat. Inspect the session tool inventory and provider instructions before browser validation; do not reinstall the obsolete browser plugin merely because its former path is absent.
+
+## Independent local checks
+
+When testing the harness itself, isolate the candidate from the evaluator. Compare its protected paths against the operator-supplied baseline. Local test success and the presence of a baseline variable cannot supply exact-head approval.

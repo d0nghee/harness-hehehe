@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { realpathSync } from "node:fs";
+import { isCliEntry } from "./cli-entry.mjs";
 import * as lifecycle from "./release-lifecycle.mjs";
 import { createReleaseGateway } from "./release-gateway.mjs";
 
@@ -22,7 +22,8 @@ export function parseReleaseArguments(argv) {
     if (!value || value.startsWith("--")) throw new Error(`${flag} requires a value`);
     options[flag.slice(2)] = value;
   }
-  options.project = path.resolve(options.project);
+  // Pin the physical checkout once for every release operation, including evidence paths.
+  options.project = realpathSync(options.project);
   if ((options.request && !REQUEST.test(options.request))
     || (["verify", "publish"].includes(operation) && !options.request)
     || (operation === "plan" && options.request)) throw new Error("Release command requires its exact release-<24 hex> request identity");
@@ -59,6 +60,6 @@ export async function runReleaseCli(argv, { api = lifecycle, gatewayFactory = cr
   }
 }
 
-if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
+if (isCliEntry(import.meta)) {
   process.exitCode = await runReleaseCli(process.argv.slice(2));
 }

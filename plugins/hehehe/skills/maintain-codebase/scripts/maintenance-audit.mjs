@@ -3,11 +3,11 @@
 import { execFile } from "node:child_process";
 import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
+import { existsSync, realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 
 const execFileAsync = promisify(execFile);
-const scriptPath = fileURLToPath(import.meta.url);
 
 const SOURCE_EXTENSIONS = new Set([
   ".c", ".cc", ".cpp", ".cs", ".css", ".go", ".html", ".java", ".js",
@@ -267,7 +267,12 @@ export async function runCli(argv = process.argv.slice(2)) {
   process.stdout.write(`${args.json ? JSON.stringify(report, null, 2) : formatReport(report)}\n`);
 }
 
-if (path.resolve(process.argv[1] ?? "") === path.resolve(scriptPath)) {
+// Node 20 lacks import.meta.main. A plugin directory may be a symlink.
+const isCliEntry = import.meta.main ?? Boolean(
+  process.argv[1] && existsSync(process.argv[1])
+  && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)),
+);
+if (isCliEntry) {
   runCli().catch((error) => {
     console.error(`maintenance-audit failed: ${error.message}`);
     process.exitCode = 1;

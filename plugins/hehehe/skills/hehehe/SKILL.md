@@ -13,6 +13,8 @@ hehehe is a Codex-first development pipeline. This skill is the entry point: it 
 - Reason internally in English.
 - Always write the final response to the user in Korean.
 - Clarify the task only when a risky ambiguity cannot be resolved from the repo. Otherwise make a conservative assumption and proceed.
+- Fix the root cause within scope. Do not add unrequested features, dependencies, public API changes, or infrastructure. Include only what correctness, security, and verification require. If the requested interface already delivers the behavior, propose optional environment variables, flags, configuration keys or entry points separately. Add one only if requested or required by an existing contract. Check the final diff for extra public controls.
+- Load a routed skill only when its step applies. Let full-resolve classify features before loading supporting skills.
 - Keep edits scoped, prefer existing project patterns, avoid unrelated refactors, and preserve user changes already present in the worktree.
 
 ## Routing
@@ -37,7 +39,7 @@ Infer the mode from the request when the user does not name one.
 | Plugin or project setup problems | `hehehe:doctor` |
 | Preparing, inspecting, continuing, completing, or retiring a task workspace and run | `hehehe:resume` |
 
-A small one-off fix needs no pipeline: make the change, run the check that covers it, and report.
+Use the focused path in `hehehe:resolve` only after checking risk and mandatory workflow requirements.
 
 ## Shared Rules
 

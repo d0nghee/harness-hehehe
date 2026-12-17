@@ -45,8 +45,8 @@
 
 - Mode and depth (auto/check/verify/full):
 - Browser console/network evidence:
-- Structured backend error codes and safe response shape:
-- Request correlation:
+- Safe response shape and any required error codes:
+- Request correlation (existing or explicitly required, otherwise N/A):
 - Runtime and test evidence:
 - Sensitive-data exposure check:
 - Full Docker stack: not required / explicitly used

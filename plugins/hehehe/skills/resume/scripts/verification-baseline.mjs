@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { existsSync, realpathSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { digest, git, policyPath, trustedContext, validatePolicy } from "./verification-policy.mjs";
 import { loadDelivery, safeDirectory, withDeliveryLock } from "./delivery-store.mjs";
 import { assertVerified } from "./verification-runner.mjs";
@@ -55,7 +56,12 @@ export function promoteBaseline(project, candidate) {
   });
 }
 
-if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
+// Node 20 lacks import.meta.main. A plugin directory may be a symlink.
+const isCliEntry = import.meta.main ?? Boolean(
+  process.argv[1] && existsSync(process.argv[1])
+  && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)),
+);
+if (isCliEntry) {
   try {
     const [command, ...args] = process.argv.slice(2);
     const options = {};

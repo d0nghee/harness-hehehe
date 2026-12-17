@@ -7,13 +7,13 @@ description: Apply or verify task-appropriate local observability without requir
 
 Use the smallest observation depth that can prove the changed behavior. Reuse the project's logger, middleware, test runner, browser tooling, and runtime output before adding dependencies.
 
-Read [references/error-contract.md](references/error-contract.md) completely for backend, API, error-handling, logging, or request-correlation work.
+Add instrumentation only when requested or required by the project contract. A logger alone does not require new headers, structured logs, middleware, dependencies or response fields. Otherwise use existing diagnostics and tests, report unavailable evidence and preserve safe client responses. Read [references/error-contract.md](references/error-contract.md) only for applicable contract work.
 
 ## Modes
 
 Infer the first explicit mode; use `auto` when none is given.
 
-- `auto`: inspect existing facilities, apply the minimum contract to changed boundaries, run relevant verification, and record evidence.
+- `auto`: inspect existing facilities, verify changed boundaries and implement only required instrumentation, run relevant verification, and record evidence.
 - `init`: establish a project-native minimum contract and focused tests without replacing a working logger or error model.
 - `check`: inspect the current implementation and report gaps without changing files.
 - `verify`: execute the relevant browser, API, backend, and test scenarios and correlate their evidence.
@@ -36,11 +36,11 @@ Do not add tracing, metrics, or a dashboard merely to satisfy a checklist.
 1. Read the active run, changed code path, local instructions, and existing logging/error conventions.
 2. Identify the user action, browser request, backend operation, and dependencies that need evidence.
 3. Preserve one coherent project-native logging and error path. Extend existing middleware, interceptors, or adapters instead of creating a parallel system.
-4. For backend or API work, apply the referenced error contract at the changed boundary.
+4. Only for requested or project-required instrumentation, apply the referenced error contract at the changed boundary.
 5. Run focused success and failure scenarios. Include expected validation or business failure and unexpected internal failure when practical.
-6. Correlate browser/API evidence with backend evidence using the same request identifier when the request crosses a backend boundary.
-7. Record commands, scenarios, status codes, relevant timings, error codes, correlation result, and sanitized log evidence in the active run's `checks.md`.
-8. Fix confirmed failures and rerun the smallest check that proves the correction.
+6. Correlate browser/API evidence with backend evidence using the same request identifier when already supported or required.
+7. Record commands, scenarios, status codes, relevant timings, error codes, correlation result, and sanitized log evidence in the active run's `checks.md` or directly in the report without a run.
+8. In write modes only, fix confirmed in-scope failures and rerun the smallest check that proves the correction.
 
 ## Completion Gate
 
@@ -50,7 +50,7 @@ Block completion for an affected workflow when any of these are confirmed:
 - a new unexplained `console.error`, failed request, or unexpected 5xx response
 - an internal exception, stack trace, SQL text, secret, token, or personal data exposed to the client
 - an unstable or missing machine-readable error code where clients must distinguish the failure
-- structured backend error logs missing the operation, error code, or correlation identifier required to trace the tested request
+- explicitly requested or project-required structured backend error logs missing the operation, error code, or correlation identifier required to trace the tested request
 - a changed performance path claimed as improved without before/after measurements
 
 Treat third-party warnings, intentionally handled failures, and legacy gaps outside the changed path as recorded warnings unless they invalidate the requested behavior. Do not block solely because the project lacks a full observability stack.

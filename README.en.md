@@ -15,7 +15,7 @@ It connects everything from shaping an idea through implementation, browser test
 - **Adaptive architecture gate**: Automatically select Lite, Standard, or Strict from a separate 0-10 project score, then apply profile-specific coupling thresholds
 - **Frontend defaults**: Use FSD and Tailwind CSS for new frontend work unless the user explicitly requests another approach
 - **Backend data policy**: Prefer ORM writes and Core/bound SQL for complex reads while treating established Go SQL layers as first-class
-- **Zero-install observability baseline**: Reuse browser, application, and test output while verifying backend error codes, structured logs, and `request_id` correlation
+- **Zero-install observability baseline**: Reuse browser, application, and test output to verify safe responses. Add instrumentation only on request or when required by project rules
 - **Task-scoped isolation**: Reuse or create task branches and Git worktrees with separate port, log, Compose, and development-database identities
 - **One review location and approval-bound main delivery**: The lead integrates and verifies changes in a fixed checkout, then switches that same location to main only after exact user approval
 - **Parallel resolution with subagents**: Distribute independent tasks to subagents, then have the lead agent integrate and verify their work
@@ -30,6 +30,10 @@ It connects everything from shaping an idea through implementation, browser test
 - **UI design support**: Provide UI directions, design systems, and implementation workflows suited to the product
 
 See [USAGE.md](USAGE.md) for the complete skill list.
+
+### Focused fixes and risk
+
+A safe, local repair can skip run setup after checking active runs, verification policy history, and isolation or delivery requirements. Uncertainty keeps the managed workflow. High-risk fixes escalate to full-resolve. Review and preflight use the same triggers, including shared writes, even for a single line. Explain skipped scoring and report missing evidence. Without a managed run, browser results go in the reply by default. Propose optional configuration separately when the requested interface already suffices.
 
 ## Requirements
 
@@ -316,6 +320,6 @@ To apply the same rule to general Codex conversations, add the following to your
 
 ## Release Notes
 
-**Latest version v0.4.0** · [Browse releases](https://github.com/d0nghee/harness-hehehe/releases) · [Full changelog (Korean)](CHANGELOG.md)
+**Candidate v0.5.0 · Published v0.4.0** · [Browse releases](https://github.com/d0nghee/harness-hehehe/releases) · [Full changelog (Korean)](CHANGELOG.md)
 
 Changes on main and published versions have separate status. In this repository, `npm run release:plan` reports pending package changes and release preparation gaps. A main push runs validation and planning; npm and GitHub Release publication require approval of the exact candidate and package. Local-only work can remain release-pending. See the [release procedure](docs/runbooks/releases.md).

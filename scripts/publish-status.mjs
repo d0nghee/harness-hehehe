@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { isCliEntry } from "./cli-entry.mjs";
 
 export async function needsPublication(pkg, request = fetch) {
   if (typeof pkg?.name !== "string" || !pkg.name || typeof pkg.version !== "string" || !pkg.version) {
@@ -30,7 +29,7 @@ async function main() {
   process.stdout.write(`${pkg.name}@${pkg.version}: ${publish ? "ready to publish" : "already published; publication skipped"}\n`);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
+if (isCliEntry(import.meta)) {
   main().catch((error) => {
     process.stderr.write(`Publication check failed: ${error.message}\n`);
     process.exitCode = 1;

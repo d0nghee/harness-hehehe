@@ -15,6 +15,7 @@ import {
   writeFile,
 } from "node:fs/promises";
 import path from "node:path";
+import { existsSync, realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const MANIFEST_PATH = ".hehehe/knowledge.json";
@@ -761,8 +762,11 @@ export async function runCli(argv) {
   return result;
 }
 
-const isMain = process.argv[1]
-  && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+// Node 20 lacks import.meta.main. A plugin directory may be a symlink.
+const isMain = import.meta.main ?? Boolean(
+  process.argv[1] && existsSync(process.argv[1])
+  && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)),
+);
 if (isMain) {
   runCli(process.argv.slice(2)).catch((error) => {
     process.stderr.write(`repository-knowledge: ${error.message}\n`);

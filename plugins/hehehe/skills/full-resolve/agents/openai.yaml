@@ -1,4 +1,4 @@
 interface:
   display_name: "Hehehe Full Resolve"
-  short_description: "Complete implementation and verification pipeline"
-  default_prompt: "Use $hehehe:full-resolve to deliver this feature or broad change end to end with workspace setup, gates, validation, review, cleanup, and documentation."
+  short_description: "Risk-based implementation and verification"
+  default_prompt: "Use $hehehe:full-resolve to deliver this feature or broad change end to end by checking risk and mandatory policies first, using the focused path when eligible and verifying the result."

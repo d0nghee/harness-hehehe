@@ -3,7 +3,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
-import { pathToFileURL } from "node:url";
+import { existsSync, realpathSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { digest, git, policyPath, sourceSnapshot, trustedContext, validatePolicy } from "./verification-policy.mjs";
 import { assertVerified, runChecks } from "./verification-runner.mjs";
 import { loadDelivery, repository, safeDirectory, samePath, saveDelivery, withDeliveryLock } from "./delivery-store.mjs";
@@ -365,7 +366,12 @@ function parse(argv) {
   return { command, options };
 }
 
-if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
+// Node 20 lacks import.meta.main. A plugin directory may be a symlink.
+const isCliEntry = import.meta.main ?? Boolean(
+  process.argv[1] && existsSync(process.argv[1])
+  && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)),
+);
+if (isCliEntry) {
   try {
     const { command, options } = parse(process.argv.slice(2));
     let result;

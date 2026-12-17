@@ -64,3 +64,7 @@ A process killed while holding `hehehe-release/mutation.lock` leaves the lock in
 Only matching package bytes, the expected distribution tag, exact tag commit and published release notes authorize `released`. A previously released journal still describes that recorded release; it is not a fresh audit that no external state has subsequently changed. Keep pending or partial states visible and retain evidence for recovery. Do not infer a successful release from a main push, version string, registry metadata alone or local receipt alone.
 
 The integrity key and approval assertions share the current filesystem/account trust boundary. They detect ordinary worktree tampering and stale results; they cannot distinguish a human from an unrestricted process using the same credentials. Stronger separation requires operator-controlled credentials or an external approval boundary.
+
+## Local candidate checks
+
+Exercise both installed editions and the project installation against frozen fixtures. Record which source was tested and whether the active plugin cache matches it. Keep the published version distinct from local candidates in both READMEs until publication is confirmed.

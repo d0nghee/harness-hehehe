@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import {
   access,
@@ -11,6 +12,7 @@ import {
   writeFile,
 } from "node:fs/promises";
 import path from "node:path";
+import { existsSync, realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const PROFILE_ORDER = ["lite", "standard", "strict"];
@@ -554,7 +556,13 @@ export function parseProfileArguments(argv) {
   let projectWasSet = false;
   for (let index = 0; index < argv.length; index += 1) {
     const argument = argv[index];
-    if (argument === "--json") {
+    if (argument === "--review") {
+      const area = argv[++index];
+      if (options.review || !["backend", "frontend", "both"].includes(area)) {
+        throw new Error("--review requires one of backend, frontend, both");
+      }
+      options.review = area;
+    } else if (argument === "--json") {
       options.json = true;
     } else if (argument === "--write") {
       options.write = true;
@@ -590,7 +598,21 @@ export function parseProfileArguments(argv) {
 
 export async function runProfileCli(argv) {
   const options = parseProfileArguments(argv);
+  let guidance;
+  if (options.review) {
+    if (!options.json || options.write) throw new Error("--review requires --json without --write");
+    const here = path.dirname(fileURLToPath(import.meta.url));
+    const prefix = path.basename(path.dirname(here)).startsWith("hehehe-") ? "hehehe-" : "";
+    const areas = options.review === "both" ? ["backend", "frontend"] : [options.review];
+    guidance = await Promise.all(areas.map(async area => {
+      const skill = prefix + area + "-architecture";
+      const content = await readFile(path.resolve(here, "..", "..", skill, "SKILL.md"), "utf8");
+      if (!content.trim()) throw new Error("Empty guidance for " + skill);
+      return { skill, sha256: createHash("sha256").update(content).digest("hex"), content };
+    }));
+  }
   const result = await scoreProject(options);
+  if (guidance) result.report.guidance = guidance;
   process.stdout.write(
     options.json
       ? `${JSON.stringify(result.report, null, 2)}\n`
@@ -602,8 +624,11 @@ export async function runProfileCli(argv) {
   return result;
 }
 
-const isMain = process.argv[1]
-  && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+// Node 20 lacks import.meta.main. A plugin directory may be a symlink.
+const isMain = import.meta.main ?? Boolean(
+  process.argv[1] && existsSync(process.argv[1])
+  && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)),
+);
 if (isMain) {
   runProfileCli(process.argv.slice(2)).catch((error) => {
     process.stderr.write(`project-profile: ${error.message}\n`);

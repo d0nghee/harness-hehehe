@@ -54,14 +54,14 @@ When the project has no ORM, do not introduce one solely to satisfy this policy.
 
 ## Error and Observability Contract
 
-Use `hehehe:observability` for backend or API paths affected by the change.
+Verify safe responses with existing diagnostics. Use `hehehe:observability` for runtime investigation or contract work. Add instrumentation only when requested or required by the project contract.
 
 - Keep domain and application failures independent of HTTP and logger details.
 - Map failures once at the transport boundary to an appropriate status, stable machine-readable error code, and safe client message.
-- Preserve the protected internal cause in one structured server log with the operation and request correlation identifier.
+- Where structured logging is required, preserve the protected internal cause in one structured server log with the operation and request correlation identifier.
 - Reuse the existing logger and middleware; do not add an observability stack or parallel error hierarchy mechanically.
 - Never expose raw exceptions, stack traces, SQL, secrets, tokens, or personal data to clients.
-- Propagate a validated or generated request identifier when browser/API evidence must correlate with backend logs.
+- Propagate a validated or generated request identifier only when requested or required by the project contract.
 
 ## Coupling Score
 

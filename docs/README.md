@@ -24,3 +24,7 @@ This index contains durable information for analyzing and maintaining the hehehe
 ## Knowledge maintenance
 
 Run `$hehehe:repository-knowledge` for automatic initialization, synchronization, and freshness validation. Use the explicit `check` mode for a read-only handoff gate. Machine freshness state is stored in `.hehehe/knowledge.json`; execution history remains under `.hehehe/runs/`.
+
+## Independent harness evaluation
+
+Keep the evaluator independent of globally installed hehehe instructions. Freeze the prompts, fixtures and external checks before a run. Isolate each edition and trial, record the candidate identity and actual tool calls, and grade anonymized outputs before comparing versions. Check that external tests stayed unchanged. Separate functional results, instruction adherence, real browser evidence and cost. Repeat high-risk cases and report omissions as well as successes.

@@ -2,7 +2,7 @@
 
 ## Purpose and runtime
 
-hehehe is a dependency-free Node.js ESM package that distributes a Codex workflow plugin. Codex owns implementation and verification workflows; Claude is optional and limited to advisory review. Node.js 20 or later is required.
+hehehe is a dependency-free Node.js ESM package that distributes a Codex workflow plugin. The installed edition selects the lead for implementation and verification. The other model can provide advisory review when permitted. Node.js 20 or later is required.
 
 ## Repository map
 
@@ -35,6 +35,8 @@ Installer settings JSON is committed by renaming an exclusive temporary file ove
 
 ## Workflow and knowledge flows
 
+For high-risk application reviews, the read-only profile CLI accepts `--json --review backend`, `frontend` or `both` and reads the corresponding sibling skills from the same installation. Each digest identifies the exact guidance returned. Confirm the target revision and inspect the cited code separately. Missing evidence leaves the review unverified.
+
 Each bundled skill provides focused instructions and may include deterministic scripts or references. Non-trivial workflow execution stores state under `.hehehe/runs/<run-id>/`.
 
 `browser-validate` is the single public boundary for both direct in-app browser testing and browser validation inside delivery workflows. It owns server/route confirmation, real user interactions, responsive checks, screenshots, console and network evidence, and run-scoped reporting.
@@ -61,8 +63,8 @@ Knowledge fingerprints normalize CRLF to LF for valid UTF-8 text without NUL byt
 ```text
 Browser, application, and test output
   -> safe error responses and stable error codes
-  -> structured backend logs and request correlation
-  -> run-scoped verification evidence
+  -> structured backend logs and request correlation where required
+  -> verification evidence in the run or direct report
 ```
 
 The default workflow installs no monitoring stack. A containerized Grafana, Loki, Prometheus, Tempo, and OpenTelemetry stack is available only through an explicit `full` request and must not become a host-level or ordinary project dependency.
@@ -133,7 +135,7 @@ The maintenance audit ranks common source files by size, recent churn, maintenan
 - Maintenance scheduling does not grant mutation or merge authority; committed policies only narrow already authorized actions.
 - PR automation verifies the exact remote head and cannot use admin bypass or force push.
 - Project installation changes only managed hehehe skills and preserves unrelated skills and plugins.
-- Claude does not own implementation or blocking verification.
+- The optional reviewer cannot take over implementation or blocking verification.
 
 ## Validation and release
 

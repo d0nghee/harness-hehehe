@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 import { execFileSync } from "node:child_process";
-import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { isCliEntry } from "./cli-entry.mjs";
 
 export const protectionPlan = {
   required_status_checks: { strict: true, checks: [{ context: "completion-gate", app_id: 15368 }] },
@@ -42,7 +41,7 @@ export function checkProtection(repository, branch = "main") {
     authority_note: "Required CI blocks unchecked updates. A single unrestricted administrator identity is not an independent human/AI approval boundary." };
 }
 
-if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
+if (isCliEntry(import.meta)) {
   try {
     const [command, ...args] = process.argv.slice(2);
     let result;

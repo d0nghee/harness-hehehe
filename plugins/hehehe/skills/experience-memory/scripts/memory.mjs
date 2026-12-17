@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import path from "node:path";
+import { existsSync, realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { recordExperience, syncExperiences, recallExperiences, memoryContext, memoryStatus } from "./experience.mjs";
 import { MemoryError, readJson } from "./source-evidence.mjs";
@@ -43,4 +44,9 @@ export function main(argv = process.argv.slice(2)) {
   }
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) process.exitCode = main();
+// Node 20 lacks import.meta.main. A plugin directory may be a symlink.
+const isCliEntry = import.meta.main ?? Boolean(
+  process.argv[1] && existsSync(process.argv[1])
+  && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)),
+);
+if (isCliEntry) process.exitCode = main();
