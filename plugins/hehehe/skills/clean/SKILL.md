@@ -20,6 +20,6 @@ Look for:
 
 For non-trivial application changes, use the hotspot triggers in the applicable backend/frontend architecture skill. Extract only when doing so improves responsibility, testing, or change locality.
 
-Run checks after cleanup. Do not perform broad refactors or mechanically split files unless needed for correctness or to pass an applicable architecture gate.
+Reuse hygiene observations only for unchanged hunks with unchanged context. Before handoff compare the final diff, including untracked work, with the reviewed changes. Review and retest any later edits, including docs, and affected callers. Repeat full review if unsure. Always run required checks. Do not perform broad refactors or mechanically split files unless needed for correctness or to pass an applicable architecture gate.
 
 Do not remove a task worktree, delete its branch, stop user-owned processes, or delete Compose volumes as ordinary cleanup. Use the explicit retirement gate in `hehehe:resume` only when the user requests it.

@@ -5,7 +5,7 @@ description: Select a Lite, Standard, or Strict project profile and measure non-
 
 # hehehe:architecture-metrics
 
-For High Risk application review, run the installed architecture-metrics script `node <scripts>/project-profile.mjs --project <root> --json --review backend` (use `frontend` or `both` as applicable). Read the returned guidance. If already read in this run, compare the returned SHA-256 to the digest of the guidance read. Reread on mismatch or missing digest. Cite each skill and its SHA-256 prefix, the reviewed revision or diff, and a concrete file/line showing how the boundary behaves. A digest identifies the guidance only. If the profile checkout differs from the review target, verify applicability or mark it unverified. Missing guidance or code evidence means unverified.
+For High Risk application review, run the installed architecture-metrics script `node <scripts>/project-profile.mjs --project <root> --json --review backend` (use `frontend` or `both` as applicable). Read the guidance and retain its SHA-256. On subsequent reads compare locally, rereading on a changed or missing digest. Omit duplicate bodies from output. Retain warnings and decisions. Cite each skill and its SHA-256 prefix, the reviewed revision or diff, and a concrete file/line showing how the boundary behaves. A digest identifies the guidance only. If the profile checkout differs from the review target, verify applicability or mark it unverified. Missing guidance or code evidence means unverified.
 
 ## Project Profile
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T05:53:28.688Z",
+  "updated_at": "2026-12-21T06:20:55.684Z",
   "documents": [
     {
       "path": "docs/architecture/overview.md",
@@ -21,6 +21,7 @@
         "plugins/hehehe/skills/backend-architecture/SKILL.md",
         "plugins/hehehe/skills/backend-architecture/references/database.md",
         "plugins/hehehe/skills/browser-validate/SKILL.md",
+        "plugins/hehehe/skills/clean/SKILL.md",
         "plugins/hehehe/skills/doctor/SKILL.md",
         "plugins/hehehe/skills/doctor/scripts/doctor.mjs",
         "plugins/hehehe/skills/experience-memory",
@@ -62,8 +63,8 @@
         "tests/adaptive-workflow.test.mjs",
         "tests/review-guidance.test.mjs"
       ],
-      "last_verified": "2026-12-21T05:53:28.288Z",
-      "source_fingerprint": "5c833ed1d7136b3049cc10eb1573eed9ab370a4433e0e39f9d7ad67e76dce4a5"
+      "last_verified": "2026-12-21T06:20:55.222Z",
+      "source_fingerprint": "be2be9787c5db05d67ec440da5f8a6566e719d161b513f8657d8899c53f030a2"
     },
     {
       "path": "docs/README.md",
@@ -82,8 +83,8 @@
         "plugins/hehehe/skills/resume/references/release-delivery.md",
         "plugins/hehehe/skills/resume/references/verification-policy.md"
       ],
-      "last_verified": "2026-12-21T05:53:28.482Z",
-      "source_fingerprint": "257acfc97bbf826878d30549bfcd56c2b8aeb3c78f0ab1ed4ac1038d08ffed02"
+      "last_verified": "2026-12-21T06:20:55.682Z",
+      "source_fingerprint": "ab5b11375926913bb14012bf4254e2f1c15a4d271c4b7cd6b9b75bfd2f435dfc"
     },
     {
       "path": "docs/runbooks/releases.md",

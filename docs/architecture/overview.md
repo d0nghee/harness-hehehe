@@ -45,7 +45,9 @@ The profile CLI sets `local_review_candidate` only for an unconfigured automatic
 
 For contained changes, `full-resolve` uses `done-criteria.md` as the plan and `checks.md` for verification evidence. The build log tracks decisions and changes. The final report points to results and remaining risks. The [evaluation brief](../../plugins/hehehe/skills/full-resolve/references/evaluation-brief.md) carries each criterion into an independently usable check and defines each command once.
 
-`full-resolve` plans shared writes around the underlying resource. For shared file persistence the initial regression suite checks independent writers, including equivalent file paths, and compares reopened data with acknowledged writes. The pipeline summarizes successful commands and compares profile reports locally. Required checks, error evidence and independent review requirements still apply.
+`full-resolve` plans shared writes around the underlying resource. For shared files the initial suite checks overlapping calls in order, independent writers, path aliases, corruption and retry. Reopen and compare acknowledged writes. Review uses the recorded results for coverage and adds missing probes.
+
+During iteration, start with failed and affected checks. Refer to an optional pass only in the same run with verified unchanged inputs and no side effects. Expired or uncertain results require a rerun. Summarize logs locally, keeping skip counts, warnings and failure evidence. Review edits after cleanup and documentation before handoff. Required checks, trusted verification and independent review still apply.
 
 `browser-validate` is the single public boundary for both direct in-app browser testing and browser validation inside delivery workflows. It owns server/route confirmation, real user interactions, responsive checks, screenshots, console and network evidence, and run-scoped reporting.
 

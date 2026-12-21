@@ -37,6 +37,8 @@ Do not create layers mechanically. Keep a simple function when it has one stable
 
 For database access, schema or migrations, read [references/database.md](references/database.md) before design or review. Skip it for file or memory storage alone.
 
+For shared file stores reuse the existing coordinator. Preserve call order by enqueueing before asynchronous path lookup. For low volume in one process a single queue can cover aliases if unrelated files need no independent progress. Within coordination resolve the actual target including dangling links, reread and validate, then atomically replace the target, preserving the link. Propagate each failure and let later operations retry. A process queue cannot coordinate external writers.
+
 ## Error and Observability Contract
 
 Verify safe responses with existing diagnostics. Use `hehehe:observability` for runtime investigation or contract work. Add instrumentation only when requested or required by the project contract.

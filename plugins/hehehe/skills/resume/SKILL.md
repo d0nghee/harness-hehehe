@@ -33,6 +33,8 @@ The trusted completion gate is opt-in per repository. `run-state.mjs` decides th
 
 Adopting the gate is an owner decision made outside a task, by committing a reviewed policy. Do not add a policy as part of unrelated work.
 
+For JSON commands check exit status and parse locally. Surface identity, decisions, blockers, warnings, relevant memory and next step once. Use short text output for routine advances. Preserve all required evidence.
+
 Default to automatic lifecycle. For explicit mode details, workspace creation options or retirement, read [references/operations.md](references/operations.md). Status is read-only. Never retire automatically or remove a branch without separate authorization.
 
 ## Deterministic Commands
