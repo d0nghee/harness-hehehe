@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const runState = fileURLToPath(new URL("../plugins/hehehe/skills/resume/scripts/run-state.mjs", import.meta.url));
 const policy = JSON.stringify({
@@ -77,6 +77,69 @@ test("a directory that is not a Git repository is treated as never having adopte
   const completed = f.run(["complete"]);
   assert.equal(completed.code, 0, completed.stderr);
   assert.equal(completed.value.verification.mode, "ungated");
+});
+
+test("an incomplete policy history cannot authorize ungated verification or completion", (t) => {
+  const source = fixture(t, { adopt: true });
+  source.git("rm", ".hehehe/verification-policy.json");
+  source.git("commit", "-m", "retire policy file");
+  const f = fixture(t, { repository: false });
+  fs.renameSync(f.project, f.project + "-initial");
+  execFileSync("git", ["clone", "--quiet", "--depth=1", pathToFileURL(source.project).href, f.project]);
+  assert.equal(f.git("rev-parse", "--is-shallow-repository"), "true");
+  assert.equal(f.run(["init", "--goal", "history", "--run-id", "history"]).code, 0);
+  for (const command of ["verify", "complete"]) {
+    const result = f.run([command]);
+    assert.notEqual(result.code, 0);
+    assert.match(result.stderr, /shallow checkout/);
+    assert.equal(f.stored("history").status, "active");
+  }
+  f.git("fetch", "--unshallow", "--quiet");
+  assert.match(f.run(["verify"]).stderr, /HEHEHE_VERIFICATION_BASE/);
+});
+
+test("an unborn repository is distinct from a broken checkout", (t) => {
+  const f = fixture(t, { repository: false });
+  f.git("init", "-q");
+  assert.equal(f.run(["init", "--goal", "new project"]).code, 0);
+  assert.equal(f.run(["verify"]).value.verification_result.status, "ungated");
+  fs.renameSync(path.join(f.project, ".git/HEAD"), path.join(f.project, ".git/HEAD.saved"));
+  assert.match(f.run(["complete"]).stderr, /invalid Git checkout/);
+});
+
+test("a damaged branch ref is not an unborn repository", (t) => {
+  const f = fixture(t);
+  assert.equal(f.run(["init", "--goal", "ref check"]).code, 0);
+  fs.writeFileSync(path.join(f.project, ".git/refs/heads/main"), "broken\n");
+  const result = f.run(["verify"]);
+  assert.notEqual(result.code, 0);
+  assert.match(result.stderr, /HEAD|ref|fsck|verification policy history/i);
+});
+
+test("an orphan branch with other refs cannot claim an empty repository", (t) => {
+  const f = fixture(t);
+  f.git("switch", "--orphan", "fresh");
+  assert.equal(f.run(["init", "--goal", "orphan"]).code, 0);
+  assert.match(f.run(["verify"]).stderr, /without a valid HEAD/);
+});
+
+test("a policy introduced and deleted on a merged side branch still counts", (t) => {
+  const f = fixture(t);
+  f.git("switch", "-qc", "side");
+  fs.mkdirSync(path.dirname(f.policyFile), { recursive: true });
+  fs.writeFileSync(f.policyFile, policy);
+  f.git("add", ".hehehe/verification-policy.json");
+  f.git("commit", "-qm", "adopt");
+  f.git("rm", ".hehehe/verification-policy.json");
+  f.git("commit", "-qm", "remove");
+  f.git("switch", "-q", "main");
+  f.git("merge", "--no-ff", "side", "-m", "merge side");
+  assert.equal(f.run(["init", "--goal", "merge history"]).code, 0);
+  assert.match(f.run(["verify"]).stderr, /HEHEHE_VERIFICATION_BASE/);
+  f.git("replace", "--graft", "HEAD");
+  assert.match(f.run(["verify"]).stderr, /HEHEHE_VERIFICATION_BASE/);
+  fs.writeFileSync(path.join(f.project, ".git/info/grafts"), f.git("rev-parse", "HEAD") + "\n");
+  assert.match(f.run(["verify"]).stderr, /Git grafts/);
 });
 
 test("an adopted policy keeps the gate mandatory when no trusted base is supplied", (t) => {

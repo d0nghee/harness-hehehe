@@ -24,7 +24,7 @@ Classify the actual diff before selecting checks. For High Risk application chan
 - Use `hehehe:observability` in `check` and, when executable, `verify` mode for affected workflows. Confirm runtime errors are explained, client error responses are safe and stable, required structured backend evidence is correlatable, and full-stack tooling was not made a default dependency.
 - For UI, perform browser validation if available.
 - When handing off an existing PR, use `hehehe:pr-loop` in `status` mode and verify its ready gate against the exact remote head SHA. Do not infer that local green checks mean the PR is merge-ready.
-- List gaps in the active run's `final-report.md` when run state exists; otherwise use `.hehehe/PREFLIGHT-REPORT.md`.
+- For read-only review, report in the reply only. Do not create or update run files or fix issues. For writable handoffs, list gaps in the active run's `final-report.md`; without a run, create a report only when explicitly requested or required by project rules.
 
 If `--autofix` or equivalent intent is present, Codex fixes confirmed gaps directly. Claude can be used for a skeptical second pass, but Codex verifies every finding.
 

@@ -24,6 +24,8 @@ Read a reference only when its condition holds; none of them is needed for ordin
 
 ## Completion Modes
 
+When a policy or pinned base is absent, incomplete or unreadable Git history cannot prove non-adoption. Restore full history and retry before claiming ungated completion.
+
 The trusted completion gate is opt-in per repository. `run-state.mjs` decides the mode; do not choose it yourself.
 
 - **Gated**: the repository has adopted `.hehehe/verification-policy.json` (in the working tree or anywhere in the history of HEAD), or the operator/CI supplied `HEHEHE_VERIFICATION_BASE`. `verify` runs every policy-required check against the pinned base and `complete` succeeds only with passing, complete, fresh evidence. Never select a weaker base, approve a policy change yourself, substitute a handwritten pass report, or delete the policy to leave this mode; deletion does not release the gate.

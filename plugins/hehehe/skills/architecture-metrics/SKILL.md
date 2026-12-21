@@ -92,7 +92,7 @@ Legacy violations outside the changed path do not expand scope automatically. Bl
 
 ## Gate Report
 
-Record in `checks.md`:
+For read-only review, report in the reply only. During implementation, record in the active run's `checks.md`:
 
 ```text
 Project profile score: N/10

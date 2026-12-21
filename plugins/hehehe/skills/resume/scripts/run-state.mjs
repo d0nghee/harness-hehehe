@@ -249,11 +249,46 @@ function advance(project, options) {
 function gateRequired(project, state) {
   if (state.verification_base || process.env.HEHEHE_VERIFICATION_BASE) return true;
   if (fs.existsSync(path.join(project, policyPath))) return true;
+  let shallow;
   try {
-    return git(project, ["rev-list", "-1", "HEAD", "--", policyPath]).trim() !== "";
-  } catch {
-    return false; // Not a Git repository, or no commit yet: nothing was ever adopted.
+    shallow = git(project, ["rev-parse", "--is-shallow-repository"], {
+      env: { ...process.env, LC_ALL: "C" },
+    }).trim();
+  } catch (error) {
+    // A broken checkout, inaccessible history or a missing Git executable is
+    // not evidence that a project never used verification.
+    // Git varies the suffix when discovery stops at a filesystem boundary.
+    if (error.status !== 128 || !error.stderr?.startsWith("fatal: not a git repository (or any ")) throw error;
+    for (let dir = project; ; dir = path.dirname(dir)) {
+      const marker = path.join(dir, ".git");
+      const entry = fs.lstatSync(marker, { throwIfNoEntry: false });
+      // Empty placeholder directories above scratch projects contain no Git history.
+      if (entry && (dir === project || !entry.isDirectory() || fs.readdirSync(marker).length)) {
+        throw new Error("Cannot establish verification policy history: invalid Git checkout.", { cause: error });
+      }
+      const parent = path.dirname(dir);
+      if (dir === parent || fs.statSync(dir).dev !== fs.statSync(parent).dev) return false;
+    }
   }
+  if (shallow !== "false") {
+    throw new Error("Cannot establish verification policy history in a shallow checkout. Fetch the full history before verification.");
+  }
+  // An unborn branch has no HEAD. Only accept an empty repository, not
+  // a failed history walk or an orphan branch with other refs.
+  if (!git(project, ["rev-parse", "--revs-only", "HEAD"]).trim()) {
+    git(project, ["symbolic-ref", "HEAD"]);
+    if (!git(project, ["for-each-ref", "--count=1"]).trim()) {
+      // Some Git versions silently omit broken refs from for-each-ref.
+      const unreachable = git(project, ["--no-replace-objects", "fsck", "--connectivity-only", "--no-progress", "--no-reflogs"]);
+      if (!unreachable.trim()) return false;
+    }
+    throw new Error("Cannot establish verification policy history without a valid HEAD.");
+  }
+  const grafts = git(project, ["rev-parse", "--path-format=absolute", "--git-path", "info/grafts"]).trim();
+  if (fs.statSync(grafts, { throwIfNoEntry: false })?.size) {
+    throw new Error("Cannot establish verification policy history with Git grafts.");
+  }
+  return git(project, ["--no-replace-objects", "rev-list", "--full-history", "-1", "HEAD", "--", policyPath]).trim() !== "";
 }
 
 const ungated = Object.freeze({ mode: "ungated", reason: "no verification policy adopted in this repository" });

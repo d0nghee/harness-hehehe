@@ -81,6 +81,6 @@ Before implementation:
 Before completion:
 
 1. Review actual imports and changed integration points.
-2. Run `hehehe:architecture-metrics` and record its report in `checks.md`.
+2. Use `hehehe:architecture-metrics`. For read-only review, report in the reply only and reuse the returned profile. During implementation record the report in the active run's `checks.md`.
 3. Run typecheck, lint, focused tests, production build, and browser validation as applicable.
 4. Block new FSD boundary violations and parallel styling systems without authorization in every profile. Apply the selected profile's coupling thresholds and block its fail range unless the user explicitly accepts a concrete legacy constraint and follow-up risk.

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T06:55:24.836Z",
+  "updated_at": "2026-12-21T03:03:27.492Z",
   "documents": [
     {
       "path": "docs/architecture/overview.md",
@@ -17,10 +17,12 @@
         "plugins/hehehe/skill-catalog.json",
         "plugins/hehehe/skills/architecture-metrics/SKILL.md",
         "plugins/hehehe/skills/architecture-metrics/scripts/project-profile.mjs",
+        "plugins/hehehe/skills/backend-architecture/SKILL.md",
         "plugins/hehehe/skills/browser-validate/SKILL.md",
         "plugins/hehehe/skills/doctor/SKILL.md",
         "plugins/hehehe/skills/doctor/scripts/doctor.mjs",
         "plugins/hehehe/skills/experience-memory",
+        "plugins/hehehe/skills/frontend-architecture/SKILL.md",
         "plugins/hehehe/skills/full-resolve/SKILL.md",
         "plugins/hehehe/skills/hehehe/SKILL.md",
         "plugins/hehehe/skills/maintain-codebase/SKILL.md",
@@ -55,8 +57,8 @@
         "tests/adaptive-workflow.test.mjs",
         "tests/review-guidance.test.mjs"
       ],
-      "last_verified": "2026-12-17T06:55:24.623Z",
-      "source_fingerprint": "f5758fe1b53a9e406f0702cc1f3e41d9009196c8f4a2a9adac3f0abb33c1339f"
+      "last_verified": "2026-12-21T03:03:25.859Z",
+      "source_fingerprint": "910ca9dd1c5af32c9da692fcbc89504d49ab64b9af843d5467955135598a565e"
     },
     {
       "path": "docs/README.md",
@@ -75,8 +77,8 @@
         "plugins/hehehe/skills/resume/references/release-delivery.md",
         "plugins/hehehe/skills/resume/references/verification-policy.md"
       ],
-      "last_verified": "2026-12-17T06:55:24.835Z",
-      "source_fingerprint": "60bceb6caf9d64ae3e25806155d05d5ce60d4bc39075b4063e0a2b4a09627f53"
+      "last_verified": "2026-12-21T03:03:26.753Z",
+      "source_fingerprint": "205800324b6e6cfcbc7f87044accb786888d4eb9c3b141fdd06d93df95fb95a4"
     },
     {
       "path": "docs/runbooks/releases.md",
@@ -114,8 +116,8 @@
         "plugins/hehehe/skills/resume/scripts",
         "scripts/repository-protection.mjs"
       ],
-      "last_verified": "2026-12-17T06:55:24.764Z",
-      "source_fingerprint": "ee176ad98069e64dbd9a6e36a0f2cdde5b614a72da9d2f9123223b1aa35741f1"
+      "last_verified": "2026-12-21T03:03:27.492Z",
+      "source_fingerprint": "3100034c1f922a411f7439d6b9b62a2b5402b253ab7719034d89259bb961c7dc"
     }
   ]
 }

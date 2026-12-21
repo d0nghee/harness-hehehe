@@ -24,6 +24,7 @@ for (const [edition, skill] of Object.entries(editions)) {
   test(`${edition}: triage precedes pipeline loading and preserves mandatory verification`, () => {
     const [routing, pipeline] = skill("full-resolve").split("## Pipeline");
     assert.match(routing, /Load each skill or reference only when its step applies/);
+    assert.match(routing, /Preserve trusted verification and delivery rules on every path/);
     assert.match(routing, /High Risk.*shared writes, concurrency.*public API contracts/);
     assert.match(routing, /verification policies.*prior adoption.*supplied base/);
     assert.match(routing, /If unsure, use the pipeline/);
@@ -93,12 +94,17 @@ for (const [edition, skill] of Object.entries(editions)) {
   test(`${edition}: focused fixes check eligibility before skipping setup`, () => {
     for (const name of ["resolve", "full-resolve"]) assert.ok(skill(name).includes(policy));
     assert.match(policy, /HEHEHE_VERIFICATION_BASE.*on disk.*git log .*HEAD -- .hehehe\/verification-policy.json/);
+    assert.match(policy, /--full-history.*GIT_NO_REPLACE_OBJECTS=1.*--is-shallow-repository.*info\/grafts/);
     assert.match(skill("full-resolve"), /focused repair only when no High Risk trigger applies/);
     assert.match(skill("resolve"), /route High Risk work to `hehehe:full-resolve`.*low-risk repair.*skip step 1.*uncertain.*start at step 1/);
     assert.match(skill("full-resolve"), /fresh, parseable.*Never substitute an inferred profile/);
   });
 
   test(`${edition}: verify review evidence without creating unmanaged artifacts`, () => {
+    for (const name of ["review", "preflight", "architecture-metrics", "backend-architecture", "frontend-architecture"]) {
+      assert.match(skill(name), /For read-only review, report in the reply only/, name);
+      assert.doesNotMatch(skill(name), /PREFLIGHT-REPORT\.md|^Record in `checks\.md`/m, name);
+    }
     for (const name of ["review", "preflight"]) {
       assert.match(skill(name), /High Risk application changes.*architecture-metrics.*report the gap as unverified.*low-risk local changes.*explain why/i);
     }

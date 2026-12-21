@@ -96,7 +96,7 @@ Before implementation:
 Before completion:
 
 1. Review the actual diff, including untouched integration points.
-2. Run `hehehe:architecture-metrics` and record its report in `checks.md`.
+2. Use `hehehe:architecture-metrics`. For read-only review, report in the reply only and reuse the returned profile. During implementation record the report in the active run's `checks.md`.
 3. Verify transaction, migration, parameterization, and the `hehehe:observability` error boundary where relevant.
 4. Run focused tests plus the repository's strongest practical checks.
 5. Apply the selected profile's pass, improve, and fail ranges. Resolve structural hard failures in every profile and block scores in that profile's fail range unless the user explicitly accepts a concrete legacy constraint and follow-up risk.

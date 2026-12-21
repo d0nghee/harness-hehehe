@@ -88,6 +88,8 @@ When continuing an existing branch, planner `base_ref`/`base_commit` describe it
 
 The verification boundary is opt-in per repository. `run-state.mjs` treats a repository as gated when `.hehehe/verification-policy.json` exists in the working tree or anywhere in the history of HEAD, or when an operator supplies `HEHEHE_VERIFICATION_BASE`; a run pinned to a base stays gated. Otherwise `verify` reports `ungated`, `complete` records `verification.mode: "ungated"`, and the project's own recorded checks are the only verification. Deleting an adopted policy does not leave gated mode.
 
+Without a current policy or pinned base, shallow or unreadable Git history blocks verification and completion until the history can be checked. A plain non-Git directory or newly initialized empty repository remains eligible for ungated mode. Read-only reviews return their evidence in the reply without writing run reports.
+
 In a gated repository completion has a deterministic verification boundary:
 
 ```text

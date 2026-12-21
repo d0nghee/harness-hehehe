@@ -6,6 +6,8 @@ The run-state `complete` command is fail-closed. It accepts evidence only from `
 
 ## Authority and first adoption
 
+Without a current policy or supplied base, a shallow checkout or a failed history lookup blocks verification and completion. Restore the full history and retry. A plain non-Git directory or a newly initialized repository with no refs can still use ungated mode.
+
 The repository owner establishes `.hehehe/verification-policy.json` in a reviewed commit. A trusted launcher supplies its full 40-character SHA as `HEHEHE_VERIFICATION_BASE`. Do not derive this value from the working branch, an AI-authored approval field, or an arbitrary CLI override. No HEAD fallback, force-complete flag, automatic skip, or weaker legacy completion path exists.
 
 An existing run can be inspected and planned without a policy. `verify` and `complete` cannot succeed until an operator establishes the baseline. The base is pinned in run state on initialization when supplied, or on the first verification attempt. Changing it during a run is rejected. A changed policy or existing protected verification input requires independent review; the implementation agent must not authorize it for itself.
