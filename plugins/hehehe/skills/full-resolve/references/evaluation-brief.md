@@ -15,7 +15,7 @@ Write it as `evaluation-brief.md` in the active run directory, in Korean, after 
 
 ## Document format
 
-Use these sections in this order. Keep a section and write `해당 없음` when it does not apply, so the evaluator can tell it was considered.
+Use these sections in this order. Keep a section and write `해당 없음` when it does not apply, so the evaluator can tell it was considered. Keep each entry concise. Define each command once and refer to it by ID in later sections. Use named tests and observable outcomes instead of reproducing logs.
 
 ```markdown
 # 평가지시서: <작업 이름>

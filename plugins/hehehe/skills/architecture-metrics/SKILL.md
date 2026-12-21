@@ -5,7 +5,7 @@ description: Select a Lite, Standard, or Strict project profile and measure non-
 
 # hehehe:architecture-metrics
 
-For High Risk application review, run the installed architecture-metrics script `node <scripts>/project-profile.mjs --project <root> --json --review backend` (use `frontend` or `both` as applicable). Read the returned guidance. Cite each skill and its SHA-256 prefix, the reviewed revision or diff, and a concrete file/line showing how the boundary behaves. A digest identifies the guidance only. If the profile checkout differs from the review target, verify applicability or mark it unverified. Missing guidance or code evidence means unverified.
+For High Risk application review, run the installed architecture-metrics script `node <scripts>/project-profile.mjs --project <root> --json --review backend` (use `frontend` or `both` as applicable). Read the returned guidance. If already read in this run, compare the returned SHA-256 to the digest of the guidance read. Reread on mismatch or missing digest. Cite each skill and its SHA-256 prefix, the reviewed revision or diff, and a concrete file/line showing how the boundary behaves. A digest identifies the guidance only. If the profile checkout differs from the review target, verify applicability or mark it unverified. Missing guidance or code evidence means unverified.
 
 Select the project profile first, then score each changed architectural unit such as a feature, package, or module. The project profile score and the change coupling score are separate measurements. Do not average changed units; report the highest coupling score so one hotspot cannot hide inside a broad diff.
 
@@ -25,7 +25,7 @@ For write mode verify the new `.hehehe/architecture-profile.json` matches the CL
 
 An optional `.hehehe/architecture-policy.json` may fix the profile, constrain its range, or declare dimensions that require business context. A fixed project policy wins over automatic calculation. An explicit user instruction for the active task wins over stored policy, but record the exception and reason. Automatic upgrades apply immediately; automatic downgrades require explicit policy or `--allow-downgrade`.
 
-Read [references/project-profiles.md](references/project-profiles.md) for the policy schema, exact score dimensions, and CLI behavior.
+Compare write results locally. Summarize selection, scores, thresholds and anomalies. Read [references/project-profiles.md](references/project-profiles.md) for any policy file, downgrade, override, or scoring or CLI uncertainty.
 
 ## Change Coupling Score
 

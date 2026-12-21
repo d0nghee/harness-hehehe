@@ -39,6 +39,8 @@ For high-risk application reviews, the read-only profile CLI accepts `--json --r
 
 Each bundled skill provides focused instructions and may include deterministic scripts or references. Non-trivial workflow execution stores state under `.hehehe/runs/<run-id>/`.
 
+`full-resolve` plans shared writes around the underlying resource. For shared file persistence the initial regression suite checks independent writers, including equivalent file paths, and compares reopened data with acknowledged writes. The pipeline summarizes successful commands and compares profile reports locally. Required checks, error evidence and independent review requirements still apply.
+
 `browser-validate` is the single public boundary for both direct in-app browser testing and browser validation inside delivery workflows. It owns server/route confirmation, real user interactions, responsive checks, screenshots, console and network evidence, and run-scoped reporting.
 
 `repository-knowledge` keeps long-lived project understanding separate from run history:
