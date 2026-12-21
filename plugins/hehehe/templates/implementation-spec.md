@@ -27,14 +27,14 @@
 - Architecture profile (backend/frontend/cross-stack):
 - Project profile mode (auto/fixed/user override):
 - Project profile score and selected profile (Lite/Standard/Strict):
-- Coupling thresholds (pass/improve/fail):
+- Coupling thresholds if scored (pass/improve/fail):
 - Responsibility boundaries:
 - Dependency direction:
 - Frontend FSD layer/slice and public APIs:
 - Frontend state/API ownership:
 - Frontend styling (Tailwind or explicit override):
 - Data-access choices (ORM, query/core API, or bound SQL):
-- Planned coupling target (within selected profile pass range):
+- Planned coupling target or local review rationale (recheck against the final diff):
 - Structural hard failures: none
 
 ## Data and API Changes

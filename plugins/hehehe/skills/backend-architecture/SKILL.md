@@ -35,22 +35,7 @@ Depend inward. Domain and application code must not import routers, framework re
 
 Do not create layers mechanically. Keep a simple function when it has one stable responsibility. Add an interface, base class, generic repository, or new class only when it protects a real boundary, enables a required substitute, or removes demonstrated duplication.
 
-## Data-Access Policy
-
-Use the least surprising tool for each access pattern:
-
-- Commands and state changes: prefer the project's ORM, with an explicit transaction boundary.
-- Ordinary entity reads: use the ORM when it remains clear and efficient.
-- Complex joins, aggregates, reporting, bulk reads, or performance-critical projections: use the ORM's query/core API or bound raw SQL.
-- Raw SQL must be parameterized, kept in a repository or query-service boundary, mapped to an explicit result type, and covered by focused tests.
-- Never build SQL by concatenating user-controlled values.
-- Keep schema changes in an explicit migration and document deployment order, compatibility, and rollback risk.
-- Do not access the database directly from routers/controllers or domain policies.
-
-When the project has no ORM, do not introduce one solely to satisfy this policy. Preserve the established data layer and record the exception.
-
-- For a new TypeScript or Python backend with relational state, default to an ORM for writes while keeping an escape hatch for complex reads.
-- For Go, follow the established data layer; `database/sql`, `pgx`, and generated SQL such as `sqlc` are first-class choices and do not require adding an ORM.
+For database access, schema or migrations, read [references/database.md](references/database.md) before design or review. Skip it for file or memory storage alone.
 
 ## Error and Observability Contract
 
@@ -65,7 +50,7 @@ Verify safe responses with existing diagnostics. Use `hehehe:observability` for 
 
 ## Coupling Score
 
-Use `hehehe:architecture-metrics` as the single profile and scoring source. Select the Lite, Standard, or Strict project profile first, then apply its five dimensions and profile-specific thresholds to the changed backend unit:
+Use `hehehe:architecture-metrics` as the single profile and scoring source. Follow its local review rule before numeric scoring. Always inspect these boundaries:
 
 - responsibility overlap: transport, business, persistence, and integration roles mixed together
 - dependency direction: reverse-layer imports, cycles, hidden globals, or concrete cross-layer dependencies
@@ -90,7 +75,7 @@ Before implementation:
 
 1. Read the existing backend structure and local `AGENTS.md`.
 2. Identify the transport, application, domain, persistence, and query responsibilities affected.
-3. Choose ORM, query/core API, or bound SQL for each data path.
+3. For database paths choose ORM, query/core API, or bound SQL.
 4. Add a concise architecture note to the active run's `done-criteria.md` or implementation spec.
 
 Before completion:
@@ -99,4 +84,4 @@ Before completion:
 2. Use `hehehe:architecture-metrics`. For read-only review, report in the reply only and reuse the returned profile. During implementation record the report in the active run's `checks.md`.
 3. Verify transaction, migration, parameterization, and the `hehehe:observability` error boundary where relevant.
 4. Run focused tests plus the repository's strongest practical checks.
-5. Apply the selected profile's pass, improve, and fail ranges. Resolve structural hard failures in every profile and block scores in that profile's fail range unless the user explicitly accepts a concrete legacy constraint and follow-up risk.
+5. When scored, apply the selected profile's pass, improve, and fail ranges. Resolve structural hard failures in every profile and block scores in that profile's fail range unless the user explicitly accepts a concrete legacy constraint and follow-up risk.

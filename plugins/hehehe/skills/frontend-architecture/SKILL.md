@@ -59,7 +59,7 @@ route/page composition
 
 ## Coupling Gate
 
-Use `hehehe:architecture-metrics` for non-trivial frontend work. Select the Lite, Standard, or Strict project profile first, then apply its five dimensions and profile-specific thresholds to the changed FSD unit:
+Use `hehehe:architecture-metrics` for non-trivial frontend work. Follow its local review rule before numeric scoring. Always inspect these boundaries:
 
 - responsibility overlap: rendering, state, validation, API, and orchestration mixed in one unit
 - dependency direction: FSD layer or slice-public-API violations
@@ -83,4 +83,4 @@ Before completion:
 1. Review actual imports and changed integration points.
 2. Use `hehehe:architecture-metrics`. For read-only review, report in the reply only and reuse the returned profile. During implementation record the report in the active run's `checks.md`.
 3. Run typecheck, lint, focused tests, production build, and browser validation as applicable.
-4. Block new FSD boundary violations and parallel styling systems without authorization in every profile. Apply the selected profile's coupling thresholds and block its fail range unless the user explicitly accepts a concrete legacy constraint and follow-up risk.
+4. Block new FSD boundary violations and parallel styling systems without authorization in every profile. When scored, apply the selected profile's coupling thresholds and block its fail range unless the user explicitly accepts a concrete legacy constraint and follow-up risk.

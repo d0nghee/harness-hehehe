@@ -7,7 +7,7 @@ description: Manage the complete task workspace and durable run-state lifecycle 
 
 Use task identity as the single key for both its physical Git workspace and logical hehehe run. A date may label a generated directory but never defines a new task or forces a new worktree.
 
-Resolve both scripts relative to this `SKILL.md`:
+Resolve scripts relative to this `SKILL.md`:
 
 - `scripts/worktree-isolation.mjs`: read-only planning/status and safe task-worktree creation
 - `scripts/run-state.mjs`: the only writer for `.hehehe/current.json` and run `state.json`
@@ -19,7 +19,7 @@ Read a reference only when its condition holds; none of them is needed for ordin
 
 - [references/isolation-policy.md](references/isolation-policy.md): before creating or retiring a worktree.
 - [references/verification-policy.md](references/verification-policy.md): only in a gated repository (see Completion Modes), before verification or completion.
-- [references/integration-delivery.md](references/integration-delivery.md): only when integrated delivery is requested or configured.
+- [references/integration-delivery.md](references/integration-delivery.md): when integrated delivery is requested or configured, also read [references/delivery-steps.md](references/delivery-steps.md). Freeze one candidate, verify and obtain exact approval before changing main.
 - [references/release-delivery.md](references/release-delivery.md): only when a configured release lifecycle or a publication request is in scope.
 
 ## Completion Modes
@@ -33,20 +33,7 @@ The trusted completion gate is opt-in per repository. `run-state.mjs` decides th
 
 Adopting the gate is an owner decision made outside a task, by committing a reviewed policy. Do not add a policy as part of unrelated work.
 
-## Modes
-
-Infer the first explicit mode; use `auto` when none is supplied.
-
-- `auto`: reuse a matching workspace and run, or prepare a justified workspace and initialize a new run.
-- `init`: select the workspace first, then initialize run state inside it.
-- `resume`: confirm task/workspace identity and continue from the recorded next step.
-- `status`: report Git/worktree/runtime identity plus active run state without mutation.
-- `advance`: record a verified phase transition or actionable blocker.
-- `verify`: in a gated repository, run every policy-required check and generate code-bound evidence; failed, missing, skipped, expired, or stale evidence cannot authorize completion. In an ungated repository it only reports that mode.
-- `complete`: complete the run only after required evidence passes (gated) or the project's own checks are run and recorded (ungated); preserve its worktree.
-- `retire`: after explicit user intent, verify clean and integrated state before removing a worktree; never delete its branch automatically.
-
-`status` is read-only. `auto` does not require a new worktree for a small continuation in the current matching workspace.
+Default to automatic lifecycle. For explicit mode details, workspace creation options or retirement, read [references/operations.md](references/operations.md). Status is read-only. Never retire automatically or remove a branch without separate authorization.
 
 ## Deterministic Commands
 
@@ -72,9 +59,7 @@ Before `complete`, run `node scripts/run-state.mjs verify --project <selected-wo
 
 Allowed phases are `intake`, `plan`, `architecture`, `build`, `verify`, `review`, `cleanup`, `docs`, `preflight`, and `blocked`; blocked phase and status must agree. Resolve a blocker before returning to an active phase. No force-complete or legacy exemption is available.
 
-Optional workspace overrides are `--branch`, `--path`, `--date YYYYMMDD`, `--port-base`, and `--port-span`. `create` requires `--allow-dirty-source` when the source worktree is dirty. Supply it only after verifying those changes are unrelated and recording that they will be excluded.
-
-Workspace-isolation and run-state scripts do not commit, stash, patch, merge, push, start services, create databases, remove worktrees, or delete branches. The separate delivery script explicitly integrates committed sources, owns its disposable staging checkout, and updates the local target only under exact user approval. It never pushes or retires task worktrees.
+Before creation inspect every dirty source path. Never include unrelated dirty work.
 
 ## Workspace Decision
 
@@ -104,23 +89,6 @@ Never create another date-labelled worktree when the task branch is already regi
 9. Before final verification, use `hehehe:experience-memory` to record a useful resolved lesson when one exists. Complete only when required evidence passes; after success, completion refreshes the optional experience index. Memory failures are reported without changing the gate outcome. Preserve the workspace for review, commit, merge, or an explicit retirement request.
 
 For `hehehe:subagent-resolve`, select one task worktree before spawning agents. Agents share it unless the user explicitly requests a separate multi-branch integration strategy.
-
-When integrated delivery is requested or already configured, the lead must commit only inspected in-scope changes, run `delivery.mjs prepare`, and hand off its fixed review path, candidate, verification and approval request. Do not stop at scattered worktrees or a patch export. A pending candidate stays frozen. After the user's approval, refresh expired evidence if needed, run the approval-bound merge, and verify that the same directory is clean on the target branch before reporting main delivery. Never infer approval from a previous candidate, passing tests or this workflow being enabled.
-
-If candidate publication stops in `preparing`, repeat the same `prepare` or run `finish` to recover the exact recorded candidate/request before verification. Recovery never replaces dirty user content, accepts moved sources/main, grants approval or moves main. Resolve a dead-process mutation lock explicitly before retrying; do not steal it.
-
-## Retirement Gate
-
-Never retire automatically. When the user explicitly requests it:
-
-1. Verify the exact registered path and branch with `git worktree list --porcelain`.
-2. Verify the worktree is clean.
-3. Verify required commits are merged, pushed, or otherwise preserved according to the stated workflow.
-4. Stop only task-owned processes and Compose projects.
-5. Remove the worktree without `--force`.
-6. Delete the branch only under separate explicit authority.
-
-Preserve the workspace when any condition is uncertain.
 
 ## Completion Record
 

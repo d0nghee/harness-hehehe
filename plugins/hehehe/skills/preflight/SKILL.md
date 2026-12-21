@@ -11,7 +11,7 @@ Use this before release or handoff.
 
 **High Risk** takes precedence for auth, security, migrations, backfills, destructive or billable effects, data loss, shared writes, concurrency, public API contracts or multiple deployable subsystems. Sharing a file across app instances counts as shared writes. High Risk work is never Small, however few lines or files it touches.
 
-Classify the actual diff before selecting checks. For High Risk application changes, load the applicable architecture skill and `hehehe:architecture-metrics` even for one line. Report the trigger, profile source and boundary evidence after findings. If required evidence is unavailable, report the gap as unverified. Skip scoring only for low-risk local changes within existing boundaries when policy permits and explain why. Always inspect correctness and security.
+Classify the actual diff before selecting checks. For High Risk application changes, load the applicable architecture skill and `hehehe:architecture-metrics` even for one line. Report the trigger, profile source and boundary evidence after findings. If required evidence is unavailable, report the gap as unverified. Skip profiling for low-risk local changes within existing boundaries when policy permits and explain why. For profiled changes follow the local review rule in `hehehe:architecture-metrics`. Only numeric coupling may be omitted under that rule. Always inspect correctness and security.
 
 ## Checks
 
@@ -20,7 +20,7 @@ Classify the actual diff before selecting checks. For High Risk application chan
 - Inspect changed files and relevant untouched integration points.
 - Run the strongest practical verification commands.
 - Use `hehehe:repository-knowledge` in `check` mode. Treat missing baseline, broken links, missing tracked documents, invalid sources, or stale source fingerprints as handoff gaps. Review warnings without inventing documentation.
-- When architecture review applies to backend work, use `hehehe:backend-architecture`; for frontend work, use `hehehe:frontend-architecture`. Verify the selected project profile, recorded boundaries, and ownership decisions against the actual diff, then record the `hehehe:architecture-metrics` profile and coupling reports.
+- When architecture review applies to backend work, use `hehehe:backend-architecture`; for frontend work, use `hehehe:frontend-architecture`. Verify the selected project profile, recorded boundaries, and ownership decisions against the actual diff, then record the `hehehe:architecture-metrics` profile and either local review evidence or full coupling report.
 - Use `hehehe:observability` in `check` and, when executable, `verify` mode for affected workflows. Confirm runtime errors are explained, client error responses are safe and stable, required structured backend evidence is correlatable, and full-stack tooling was not made a default dependency.
 - For UI, perform browser validation if available.
 - When handing off an existing PR, use `hehehe:pr-loop` in `status` mode and verify its ready gate against the exact remote head SHA. Do not infer that local green checks mean the PR is merge-ready.

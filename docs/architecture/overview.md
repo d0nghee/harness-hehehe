@@ -39,6 +39,10 @@ For high-risk application reviews, the read-only profile CLI accepts `--json --r
 
 Each bundled skill provides focused instructions and may include deterministic scripts or references. Non-trivial workflow execution stores state under `.hehehe/runs/<run-id>/`.
 
+`full-resolve` routes a small, low-risk feature within an existing pattern before loading any supporting skills. When the pipeline is required, it loads instructions at the step that needs them. Numeric coupling, database rules, workspace operations and delivery each have separate references.
+
+The profile CLI sets `local_review_candidate` only for an unconfigured automatic Lite profile scoring zero. The reviewer must also confirm that one unit owns the change, dependencies remain local, tests isolate the behavior and no rule requires scoring. Otherwise use the [coupling rubric](../../plugins/hehehe/skills/architecture-metrics/references/coupling.md). Structural failures always block. Shared writes still require High Risk review and concurrency tests.
+
 For contained changes, `full-resolve` uses `done-criteria.md` as the plan and `checks.md` for verification evidence. The build log tracks decisions and changes. The final report points to results and remaining risks. The [evaluation brief](../../plugins/hehehe/skills/full-resolve/references/evaluation-brief.md) carries each criterion into an independently usable check and defines each command once.
 
 `full-resolve` plans shared writes around the underlying resource. For shared file persistence the initial regression suite checks independent writers, including equivalent file paths, and compares reopened data with acknowledged writes. The pipeline summarizes successful commands and compares profile reports locally. Required checks, error evidence and independent review requirements still apply.

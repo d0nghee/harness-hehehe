@@ -33,13 +33,13 @@
 - Architecture profile (backend/frontend/cross-stack):
 - Project profile mode (auto/fixed/user override):
 - Project profile score and selected profile (Lite/Standard/Strict):
-- Coupling thresholds (pass/improve/fail):
+- Coupling thresholds if scored (pass/improve/fail):
 - Responsibility boundaries:
 - Frontend FSD layer/slice and public APIs:
 - Frontend styling (Tailwind or explicit override):
 - Data-access choices:
-- Final coupling score (non-trivial application work):
-- Structural hard failures: none
+- Final coupling score or local review rationale and evidence:
+- Structural hard failures (verify in both modes):
 
 ## Observability
 

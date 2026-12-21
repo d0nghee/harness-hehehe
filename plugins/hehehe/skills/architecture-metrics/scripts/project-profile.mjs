@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import {
   access,
+  lstat,
   mkdir,
   readFile,
   readdir,
@@ -497,6 +498,14 @@ export async function scoreProject({
     selectionReason = `retained previous ${selectedProfile} profile; automatic downgrade is disabled`;
   }
 
+  // Only a default, unconfigured zero can be considered for local review.
+  // The caller still inspects the actual diff, policy and structural failures.
+  const localReviewCandidate = score === 0 && selectedProfile === "lite"
+    && rawPolicy === null && configPath === undefined && !allowDowngrade
+    && !(await lstat(resolvedConfig).catch(error => {
+      if (error.code !== "ENOENT") throw error;
+      return null;
+    }));
   const report = {
     schema_version: 1,
     generated_at: new Date().toISOString(),
@@ -506,6 +515,7 @@ export async function scoreProject({
     score,
     calculated_profile: calculatedProfile,
     selected_profile: selectedProfile,
+    local_review_candidate: localReviewCandidate,
     selection_reason: selectionReason,
     automatic_downgrade_allowed: automaticDowngradeAllowed,
     dimensions,
@@ -530,6 +540,7 @@ export function formatProfileReport(report) {
     `Calculated profile: ${report.calculated_profile}`,
     `Selected profile: ${report.selected_profile}`,
     `Selection: ${report.selection_reason}`,
+    `Local review candidate: ${report.local_review_candidate ? "yes (check diff and rules)" : "no"}`,
     "",
   ];
   for (const name of DIMENSIONS) {

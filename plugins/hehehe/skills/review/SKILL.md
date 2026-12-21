@@ -11,7 +11,7 @@ For read-only review, report in the reply only. Do not change the checkout or ru
 
 **High Risk** takes precedence for auth, security, migrations, backfills, destructive or billable effects, data loss, shared writes, concurrency, public API contracts or multiple deployable subsystems. Sharing a file across app instances counts as shared writes. High Risk work is never Small, however few lines or files it touches.
 
-Classify the actual diff before selecting checks. For High Risk application changes, load the applicable architecture skill and `hehehe:architecture-metrics` even for one line. Report the trigger, profile source and boundary evidence after findings. If required evidence is unavailable, report the gap as unverified. Skip scoring only for low-risk local changes within existing boundaries when policy permits and explain why. Always inspect correctness and security.
+Classify the actual diff before selecting checks. For High Risk application changes, load the applicable architecture skill and `hehehe:architecture-metrics` even for one line. Report the trigger, profile source and boundary evidence after findings. If required evidence is unavailable, report the gap as unverified. Skip profiling for low-risk local changes within existing boundaries when policy permits and explain why. For profiled changes follow the local review rule in `hehehe:architecture-metrics`. Only numeric coupling may be omitted under that rule. Always inspect correctness and security.
 
 Output order:
 
@@ -30,11 +30,11 @@ For every review, even when scoring is skipped:
 For applicable non-trivial, High Risk or policy-required frontend or backend reviews, use `hehehe:architecture-metrics` and include:
 
 - the project profile score, selected Lite/Standard/Strict profile, and selection source
-- the selected profile's pass, improve, and fail ranges
+- when scored, the selected profile's pass, improve, and fail ranges
 - automated or raw dependency evidence available from the repository
 - structural hard failures
-- the highest 0-10 coupling score across changed architectural units
-- evidence for every non-zero dimension
+- local review rationale or the highest 0-10 coupling score across changed architectural units
+- when scored, evidence for every non-zero dimension
 
 When architecture review applies to backend work, also use `hehehe:backend-architecture` and include:
 
@@ -48,7 +48,7 @@ When architecture review applies to frontend work, also use `hehehe:frontend-arc
 - state, API, transport, auth, storage, or vendor details in the wrong owner
 - a new styling system that violates the Tailwind default without an explicit user override
 
-Treat structural hard failures as blocking in every profile. Apply the selected profile's coupling thresholds; for its improve range, recommend the smallest boundary improvement or document why the scoped exception is safer. Do not demand classes, slices, interfaces, repositories, or file splitting mechanically.
+Treat structural hard failures as blocking in every profile. When scored, apply the selected profile's coupling thresholds; for its improve range, recommend the smallest boundary improvement or document why the scoped exception is safer. Do not demand classes, slices, interfaces, repositories, or file splitting mechanically.
 
 For high-risk diffs, only when permitted and available, ask Claude for an independent challenge review, then verify each finding locally.
 
