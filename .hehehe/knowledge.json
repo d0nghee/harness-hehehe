@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T06:20:55.684Z",
+  "updated_at": "2026-12-21T06:23:23.132Z",
   "documents": [
     {
       "path": "docs/architecture/overview.md",
@@ -63,8 +63,8 @@
         "tests/adaptive-workflow.test.mjs",
         "tests/review-guidance.test.mjs"
       ],
-      "last_verified": "2026-12-21T06:20:55.222Z",
-      "source_fingerprint": "be2be9787c5db05d67ec440da5f8a6566e719d161b513f8657d8899c53f030a2"
+      "last_verified": "2026-12-21T06:23:22.552Z",
+      "source_fingerprint": "0b659d04ae4979cfaf2e4cc31ccdfbd19f0335895fe4a645e5080e83f9772ec0"
     },
     {
       "path": "docs/README.md",
@@ -83,8 +83,8 @@
         "plugins/hehehe/skills/resume/references/release-delivery.md",
         "plugins/hehehe/skills/resume/references/verification-policy.md"
       ],
-      "last_verified": "2026-12-21T06:20:55.682Z",
-      "source_fingerprint": "ab5b11375926913bb14012bf4254e2f1c15a4d271c4b7cd6b9b75bfd2f435dfc"
+      "last_verified": "2026-12-21T06:23:23.125Z",
+      "source_fingerprint": "c8b969cf1cb88429eb0255ca44f05fccfe3c648d879eafaa3a2c17d23b7630ec"
     },
     {
       "path": "docs/runbooks/releases.md",
