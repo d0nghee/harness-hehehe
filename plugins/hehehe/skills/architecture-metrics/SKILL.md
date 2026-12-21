@@ -92,7 +92,7 @@ Legacy violations outside the changed path do not expand scope automatically. Bl
 
 ## Gate Report
 
-For read-only review, report in the reply only. During implementation, record in the active run's `checks.md`:
+For read-only review, report in the reply only. During implementation, record in the active run's `checks.md`. For one unit group all fields on three lines if practical. Give the profile score, selection and thresholds, then the unit, reviewed source and automated evidence, then the five named scores, total, hard failures and decision. Keep evidence for every non-zero score.
 
 ```text
 Project profile score: N/10

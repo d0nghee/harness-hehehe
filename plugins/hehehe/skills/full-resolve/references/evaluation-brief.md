@@ -15,7 +15,7 @@ Write it as `evaluation-brief.md` in the active run directory, in Korean, after 
 
 ## Document format
 
-Use these sections in this order. Keep a section and write `해당 없음` when it does not apply, so the evaluator can tell it was considered. Keep each entry concise. Define each command once and refer to it by ID in later sections. Use named tests and observable outcomes instead of reproducing logs.
+Keep all nine sections in order. Write `해당 없음` where inapplicable. For a contained change aim for one line per prose section and one row per criterion or check. Expand for reproducibility, permissions, failures or missing evidence. Carry over criterion IDs, define exact commands once in section 5, then cite their IDs and named tests in sections 6–7. Include observable outcomes. Keep the brief usable without the run notes.
 
 ```markdown
 # 평가지시서: <작업 이름>
@@ -32,7 +32,7 @@ Use these sections in this order. Keep a section and write `해당 없음` when 
 
 ## 2. 구현한 내용
 
-<기능별로 무엇이 어떻게 동작해야 하는지. 구현 방법이 아니라 겉으로 드러나는 동작 중심으로>
+<사용자가 관찰할 동작을 한 문장으로 요약>
 
 ## 3. 평가 범위
 
@@ -48,19 +48,19 @@ Use these sections in this order. Keep a section and write `해당 없음` when 
 
 ## 5. 실행 방법
 
-<설치와 실행 명령, 포트, 필요한 환경. 계정과 키는 값이 아니라 설정된 위치로 안내>
+<환경과 필요한 준비, R1 등 명령 ID와 정확한 명령. 계정과 키는 설정 위치만 기재>
 
 ## 6. 평가 항목
 
 | ID | 확인 절차 | 기대 결과 | 통과 기준 |
 | --- | --- | --- | --- |
-| E1 | <평가자가 그대로 따라 할 절차> | <관찰되어야 하는 것> | <통과로 볼 조건> |
+| E1 | <R1과 테스트명 또는 재현 절차> | <E1이 요구하는 동작> | <판정 조건> |
 
 ## 7. 구현한 쪽이 이미 실행한 검증
 
 | 검사 | 명령 | 결과 |
 | --- | --- | --- |
-| <이름> | <명령> | <통과 / 실패 / 실행 안 함과 그 이유> |
+| <이름> | <명령 ID> | <통과 수, 실패 또는 미실행 이유> |
 
 참고 자료입니다. 평가자는 가능한 범위에서 직접 다시 실행합니다.
 
