@@ -43,8 +43,13 @@ export function activeRun(root) {
   return { dir: ".hehehe/runs/" + match[1], id: digest(JSON.stringify([root, match[1], state.created_at])) };
 }
 
-// Check bytes, not git status or timestamps alone. Bound the cost of probing
-// large or installed trees. Ambiguous inputs never yield a reusable key.
+// Keep identity and change time as well as bytes. A rewrite followed by a
+// restore can leave the same bytes and mtime while the child saw other data.
+function revision(stat) {
+  return [stat.dev, stat.ino, stat.mode, stat.size, stat.ctimeNs, stat.mtimeNs].join(":");
+}
+
+// Bound the cost of probing large or installed trees. Ambiguous inputs never yield a reusable key.
 export function snapshot(root, mode, files) {
   const hash = createHash("sha256");
   const add = value => hash.update(JSON.stringify(value) + "\n");
@@ -54,24 +59,27 @@ export function snapshot(root, mode, files) {
     if (--entries < 0) throw new Error("Input limit");
     const before = fs.lstatSync(file, { bigint: true });
     const rel = path.relative(root, file).split(path.sep).join("/");
+    const stamp = revision(before);
     if (before.isDirectory() && !before.isSymbolicLink()) {
-      add(["dir", rel]);
+      // Updating the run pointer changes .hehehe itself between phases.
+      add(["dir", rel, rel === ".hehehe" ? null : stamp]);
       const names = fs.readdirSync(file, { encoding: "buffer" });
       if (names.length > entries || !names.every(isUtf8)) throw new Error("Unbounded directory");
       for (const name of names.map(b => b.toString()).sort()) {
         if ((!rel && name === ".git") || (rel === ".hehehe" && ["current.json", "runs"].includes(name))) continue;
         walk(path.join(file, name));
       }
+      if (revision(fs.lstatSync(file, { bigint: true })) !== stamp) throw new Error("Directory changed");
       return;
     }
     if (!before.isFile() || before.nlink !== 1n || before.size > remaining) throw new Error("Unsupported input");
     remaining -= Number(before.size);
     const content = fs.readFileSync(file);
     const after = fs.lstatSync(file, { bigint: true });
-    if (before.ino !== after.ino || before.ctimeNs !== after.ctimeNs || BigInt(content.length) !== before.size) {
+    if (stamp !== revision(after) || BigInt(content.length) !== before.size) {
       throw new Error("Input changed");
     }
-    add([rel, Number(before.mode), digest(content)]);
+    add([rel, stamp, digest(content)]);
   }
   try {
     // Preloads, loaders and coverage can introduce external inputs or writes.

@@ -54,8 +54,9 @@ function runNode({ mode, files }) {
     throw new Error("Incomplete optional test result");
   }
   // Node can report a whole file with no registered tests as one passing subtest.
+  // Decode TAP path escapes in one pass so a literal # survives comparison.
   const subtests = new Set(child.stdout.split(/\r?\n/).filter(line => line.startsWith("# Subtest: "))
-    .map(line => line.slice(11).replaceAll("\\\\", "\\")));
+    .map(line => line.slice("# Subtest: ".length).replace(/\\([\\#])/g, "$1")));
   if (files.some(f => subtests.has(f) || subtests.has(path.resolve(root, f)))) {
     throw new Error("File-only TAP result. Check the test registration directly.");
   }
@@ -64,14 +65,17 @@ function runNode({ mode, files }) {
   return { tests: counts.tests, reusable: !child.stderr && !warnings.length };
 }
 
-function readPass(file, key, mode) {
+function readResult(file, key, mode, observed) {
   try {
-    const pass = readRecord(file);
-    const age = Date.now() - pass.time;
-    if (pass.key === key && pass.status === "passed" && Number.isSafeInteger(pass.time)
-        && age >= 0 && age < lifetime && /^[a-f0-9-]{36}$/.test(pass.id)
-        && Number.isSafeInteger(pass.tests) && (mode === "syntax" ? pass.tests === 0 : pass.tests > 0)) {
-      return pass;
+    const result = readRecord(file);
+    if (!key || result?.key !== key || typeof result.id !== "string" || !/^[a-f0-9-]{36}$/.test(result.id)) return null;
+    // Only callers that saw this exact attempt running may join its failure.
+    // A new request always retries, even when the input key still matches.
+    if (result.status === "failed" && observed?.has(result.id)) return result;
+    const age = Date.now() - result.time;
+    if (result.status === "passed" && Number.isSafeInteger(result.time) && age >= 0 && age < lifetime
+        && Number.isSafeInteger(result.tests) && (mode === "syntax" ? result.tests === 0 : result.tests > 0)) {
+      return result;
     }
   } catch (error) {
     if (error.code !== "ENOENT" && !(error instanceof SyntaxError)) throw error;
@@ -86,7 +90,8 @@ async function check(job, run, folder, context) {
   const lock = file + ".lock";
   const deadline = performance.now() + 180_000;
   const owner = path.join(lock, "owner");
-  let waited = false;
+  const observed = new Set();
+  const id = randomUUID();
   for (;;) {
     try {
       fs.mkdirSync(lock, { mode: 0o700 });
@@ -96,31 +101,37 @@ async function check(job, run, folder, context) {
       if (performance.now() >= deadline) throw new Error("Check busy. Run the original check directly.");
       try {
         if (!fs.lstatSync(lock).isDirectory()) throw new Error("Unsafe lock");
-        const { pid } = readRecord(owner);
+        const { pid, id: attempt } = readRecord(owner);
         if (!Number.isSafeInteger(pid) || pid <= 0) throw new Error("Invalid lock owner");
+        if (typeof attempt === "string") observed.add(attempt);
         process.kill(pid, 0);
       } catch (cause) {
-        if (cause.code === "ESRCH") throw new Error("Interrupted check. Run the original check directly.");
+        if (cause.code === "ESRCH") {
+          if (!fs.existsSync(owner)) continue;
+          throw new Error("Interrupted check. Run the original check directly.");
+        }
         if (cause.code !== "ENOENT" && !(cause instanceof SyntaxError)) throw cause;
       }
-      waited = true;
       await wait(60);
     }
   }
   const temp = path.join(lock, "record");
   try {
-    fs.writeFileSync(owner, JSON.stringify({ pid: process.pid }), { flag: "wx", mode: 0o600 });
+    fs.writeFileSync(owner, JSON.stringify({ pid: process.pid, id }), { flag: "wx", mode: 0o600 });
     const current = () => {
       if (activeRun(root).id !== run.id) throw new Error("Run changed");
       return signature(job, context);
     };
     const key = current();
-    const prior = readPass(file, key, job.mode);
-    if (key && prior) return { ...prior, action: waited ? "joined" : "reused" };
+    const prior = readResult(file, key, job.mode, observed);
+    if (prior?.status === "failed") {
+      console.error(JSON.stringify({ optional: job.mode, files: job.files, action: "joined-failure", id: prior.id }));
+      throw new Error("Concurrent optional check failed. See the original attempt for diagnostics.");
+    }
+    if (prior) return { ...prior, action: observed.has(prior.id) ? "joined" : "reused" };
 
     // Replace any prior pass before the attempt, including attempts that
     // fail or cannot be fingerprinted. Never persist arguments or logs.
-    const id = randomUUID();
     const publish = record => {
       fs.writeFileSync(temp, JSON.stringify(record), { flag: "wx", mode: 0o600 });
       fs.renameSync(temp, file);
@@ -129,8 +140,9 @@ async function check(job, run, folder, context) {
     let result;
     try {
       result = runNode(job);
-      if (current() !== key) throw new Error("Inputs changed during optional check. Rerun.");
+      if (current() !== key) throw new Error("Inputs changed during optional check. Run the original check directly.");
     } catch (error) {
+      if (key) publish({ status: "failed", id, key });
       console.error(JSON.stringify({ optional: job.mode, files: job.files, action: "failed", id }));
       throw error;
     }
@@ -167,7 +179,7 @@ async function main() {
     for (const job of jobs) {
       if (job.mode === "test") continue;
       const key = signature(job, context);
-      job.hit = Boolean(key && readPass(path.join(folder, job.key + ".json"), key, job.mode));
+      job.hit = Boolean(key && readResult(path.join(folder, job.key + ".json"), key, job.mode));
     }
     jobs.sort((a, b) => Number(a.hit ?? 2) - Number(b.hit ?? 2));
   }
