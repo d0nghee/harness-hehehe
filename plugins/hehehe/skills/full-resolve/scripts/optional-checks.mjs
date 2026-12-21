@@ -4,6 +4,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { setTimeout as wait } from "node:timers/promises";
+import { tap } from "node:test/reporters";
 import { fileURLToPath } from "node:url";
 import { activeRun, digest, local, readRecord, snapshot } from "./check-inputs.mjs";
 
@@ -32,8 +33,26 @@ function plan(argv) {
   }));
 }
 
+// Node queues each file and its top-level tests, but reports a pass for the
+// file itself only when no test registered. Count the unmatched queue entries
+// in the same run, independent of titles, path escaping and nested tests.
+export default async function* optionalTap(source) {
+  let filesWithTests = 0;
+  async function* observe() {
+    for await (const event of source) {
+      if (event.data.nesting === 0) {
+        if (event.type === "test:enqueue") filesWithTests++;
+        if (event.type === "test:pass") filesWithTests--;
+      }
+      yield event;
+    }
+  }
+  yield* tap(observe());
+  yield "# files-with-tests " + filesWithTests + "\n";
+}
+
 function runNode({ mode, files }) {
-  const flags = mode === "syntax" ? ["--check"] : ["--test", "--test-reporter=tap"];
+  const flags = mode === "syntax" ? ["--check"] : ["--test", "--test-reporter=" + import.meta.url];
   const child = spawnSync(process.execPath, [...flags, "--", ...files.map(f => local(root, f))], {
     cwd: root, windowsHide: true, timeout: 120_000, maxBuffer: 4 * 1024 * 1024, encoding: "utf8",
   });
@@ -44,7 +63,7 @@ function runNode({ mode, files }) {
   if (child.stderr) process.stderr.write(child.stderr);
   if (mode === "syntax") return { tests: 0, reusable: !child.stderr && !child.stdout };
   const counts = {};
-  for (const name of ["tests", "pass", "fail", "cancelled", "skipped", "todo"]) {
+  for (const name of ["tests", "pass", "fail", "cancelled", "skipped", "todo", "files-with-tests"]) {
     const rows = [...child.stdout.matchAll(new RegExp("^# " + name + " ([0-9]+)\\r?$", "gm"))];
     counts[name] = rows.length === 1 ? Number(rows[0][1]) : null;
   }
@@ -53,11 +72,7 @@ function runNode({ mode, files }) {
     process.stderr.write(child.stdout);
     throw new Error("Incomplete optional test result");
   }
-  // Node can report a whole file with no registered tests as one passing subtest.
-  // Decode TAP path escapes in one pass so a literal # survives comparison.
-  const subtests = new Set(child.stdout.split(/\r?\n/).filter(line => line.startsWith("# Subtest: "))
-    .map(line => line.slice("# Subtest: ".length).replace(/\\([\\#])/g, "$1")));
-  if (files.some(f => subtests.has(f) || subtests.has(path.resolve(root, f)))) {
+  if (counts["files-with-tests"] !== files.length) {
     throw new Error("File-only TAP result. Check the test registration directly.");
   }
   const warnings = child.stdout.split(/\r?\n/).filter(line => /warning:|deprecationwarning/i.test(line));
