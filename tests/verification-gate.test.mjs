@@ -1,3 +1,4 @@
+import { payloadCopyOptions } from "../lib/payload-copy.mjs";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { cp, mkdir, mkdtemp, readFile, rename, rm, symlink, writeFile } from "node:fs/promises";
@@ -36,7 +37,7 @@ async function fixture(t, { command, kind = "node-test", minimum = 1, contract, 
   const policy = { schema_version: 1, max_age_seconds: maxAge, checks: [check], always_required: ["contract"],
     change_rules: rules, protected_paths: ["tests/**", "package.json", "plugins/hehehe/skills/resume/scripts/**"] };
   await writeFile(path.join(project, ".hehehe/verification-policy.json"), JSON.stringify(policy));
-  await cp(scriptRoot, path.join(project, "plugins/hehehe/skills/resume/scripts"), { recursive: true });
+  await cp(scriptRoot, path.join(project, "plugins/hehehe/skills/resume/scripts"), payloadCopyOptions(scriptRoot));
   await mkdir(path.join(project, "plugins/hehehe/templates"), { recursive: true });
   await cp(path.join(sourceRoot, "plugins/hehehe/templates/done-criteria.md"), path.join(project, "plugins/hehehe/templates/done-criteria.md"));
   await git(project, ["init", "-b", "main"]);

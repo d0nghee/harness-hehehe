@@ -1,3 +1,4 @@
+import { payloadCopyOptions } from "../lib/payload-copy.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
@@ -80,7 +81,7 @@ test("registered legacy plugin payloads are recognized conservatively for upgrad
   for (const operation of ["upgrade", "uninstall"]) {
     const homeDir = temporary(t);
     const { target } = paths(homeDir);
-    fs.cpSync(plugin, target, { recursive: true });
+    fs.cpSync(plugin, target, payloadCopyOptions(plugin));
     register(homeDir);
     if (operation === "upgrade") {
       assert.equal((await installGlobal({ sourcePluginDir: plugin, homeDir, activate: false })).ownership, "legacy");
@@ -112,7 +113,7 @@ test("an unmarked installation from a release with since-removed files is still 
   for (const operation of ["upgrade", "uninstall"]) {
     const homeDir = temporary(t);
     const { target } = paths(homeDir);
-    fs.cpSync(plugin, target, { recursive: true });
+    fs.cpSync(plugin, target, payloadCopyOptions(plugin));
     addRetiredPayload(target);
     register(homeDir);
     if (operation === "upgrade") {
@@ -137,7 +138,7 @@ test("retired paths do not extend to personal files placed beside them", async (
   ]) {
     const homeDir = temporary(t);
     const { target } = paths(homeDir);
-    fs.cpSync(plugin, target, { recursive: true });
+    fs.cpSync(plugin, target, payloadCopyOptions(plugin));
     addRetiredPayload(target);
     register(homeDir);
     write(path.join(target, personal), "keep");
@@ -150,7 +151,7 @@ test("retired paths do not extend to personal files placed beside them", async (
 test("legacy registration cannot authorize deleting extra personal paths", async (t) => {
   const homeDir = temporary(t);
   const { target, marketplace } = paths(homeDir);
-  fs.cpSync(plugin, target, { recursive: true });
+  fs.cpSync(plugin, target, payloadCopyOptions(plugin));
   register(homeDir);
   write(path.join(target, "skills/review/private-notes.txt"), "keep");
   const before = fs.readFileSync(marketplace, "utf8");
@@ -202,7 +203,7 @@ test("uninstalling a never-installed empty home is a no-op", async (t) => {
 test("linked payload children cannot be installed or removed through an ownership marker", async (t) => {
   const homeDir = temporary(t);
   const source = path.join(temporary(t), "source");
-  fs.cpSync(plugin, source, { recursive: true });
+  fs.cpSync(plugin, source, payloadCopyOptions(plugin));
   const outside = temporary(t);
   write(path.join(outside, "personal.txt"), "keep");
   fs.symlinkSync(outside, path.join(source, "linked"), "junction");

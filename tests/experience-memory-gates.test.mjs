@@ -1,3 +1,4 @@
+import { payloadCopyOptions } from "../lib/payload-copy.mjs";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -23,7 +24,8 @@ async function fixture(t, { maxAge = 3600, unavailable = false } = {}) {
   await mkdir(path.join(project, ".hehehe"));
   await writeFile(path.join(project, "src/app.txt"), "ok\n");
   for (const skill of ["resume", "experience-memory"]) {
-    await cp(path.join(skills, skill, "scripts"), path.join(project, "plugins/hehehe/skills", skill, "scripts"), { recursive: true });
+    const source = path.join(skills, skill, "scripts");
+    await cp(source, path.join(project, "plugins/hehehe/skills", skill, "scripts"), payloadCopyOptions(source));
   }
   await mkdir(path.join(project, "plugins/hehehe/templates"), { recursive: true });
   await cp(path.join(sourceRoot, "plugins/hehehe/templates/done-criteria.md"), path.join(project, "plugins/hehehe/templates/done-criteria.md"));

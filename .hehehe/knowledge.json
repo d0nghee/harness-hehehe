@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T07:32:12.352Z",
+  "updated_at": "2026-12-22T00:11:16.313Z",
   "documents": [
     {
       "path": "docs/architecture/overview.md",
@@ -65,8 +65,8 @@
         "tests/adaptive-workflow.test.mjs",
         "tests/review-guidance.test.mjs"
       ],
-      "last_verified": "2026-12-21T07:32:12.066Z",
-      "source_fingerprint": "bc074ee7f62c83ba28b15b497e7fc9cd621c9ce9bfe510dafa953ed97bed5151"
+      "last_verified": "2026-12-22T00:10:59.880Z",
+      "source_fingerprint": "65e64f71191f861c133b3eeb5d1df4f49af6dd5bac2ecae547884b4bfd032436"
     },
     {
       "path": "docs/README.md",
@@ -85,8 +85,8 @@
         "plugins/hehehe/skills/resume/references/release-delivery.md",
         "plugins/hehehe/skills/resume/references/verification-policy.md"
       ],
-      "last_verified": "2026-12-21T07:32:12.350Z",
-      "source_fingerprint": "167829bee2edbd3ade0efbded7f61fea4d350c3213c66cf8d693005c795df596"
+      "last_verified": "2026-12-22T00:11:16.312Z",
+      "source_fingerprint": "227b7b7f0b07594c4c1751bc537308ba222b55ea7da1c2f38cf3d41562651c9f"
     },
     {
       "path": "docs/runbooks/releases.md",
@@ -117,6 +117,7 @@
         "docs/runbooks/releases.md",
         "lib/confirmation.mjs",
         "lib/installer.mjs",
+        "lib/payload-copy.mjs",
         "plugins/hehehe/skills/doctor/scripts/doctor.mjs",
         "plugins/hehehe/skills/repository-knowledge/references/knowledge-standard.md",
         "plugins/hehehe/skills/repository-knowledge/scripts/knowledge-system.mjs",
@@ -124,8 +125,8 @@
         "plugins/hehehe/skills/resume/scripts",
         "scripts/repository-protection.mjs"
       ],
-      "last_verified": "2026-12-21T05:53:28.688Z",
-      "source_fingerprint": "bab9219e79c4865ba2dfbf40fdc5a840f2a1d1d8c91f00e35511a37ee041e342"
+      "last_verified": "2026-12-22T00:11:00.077Z",
+      "source_fingerprint": "3d74daf4f35572b2e20785eacf2d6511930b1693c7dab639d9716b795bef2702"
     }
   ]
 }

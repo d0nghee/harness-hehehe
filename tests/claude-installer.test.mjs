@@ -1,3 +1,4 @@
+import { payloadCopyOptions } from "../lib/payload-copy.mjs";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -81,7 +82,7 @@ test("the Claude edition inverts the roles, drops Codex-only parts and keeps des
 test("a changed source sentence fails the build instead of producing stale Claude instructions", (t) => {
   const home = temporaryHome(t);
   const copy = path.join(home, "plugin");
-  fs.cpSync(sourcePluginDir, copy, { recursive: true });
+  fs.cpSync(sourcePluginDir, copy, payloadCopyOptions(sourcePluginDir));
   const skill = path.join(copy, "skills", "subagent-resolve", "SKILL.md");
   fs.writeFileSync(skill, read(skill).replace("--permission-mode plan", "--some-other-flag"));
   assert.throws(() => buildClaudeEdition({ sourcePluginDir: copy, version }), /expected source sentence not found/);

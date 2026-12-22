@@ -1,3 +1,4 @@
+import { payloadCopyOptions } from "../lib/payload-copy.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
@@ -24,13 +25,18 @@ function fixture(t) {
     assert.ok(output.status === 0 || output.status === 2, output.stderr);
     return JSON.parse(output.stdout);
   };
-  return { directory, codexHome, cache, run };
+  const populate = () => {
+    // The initial empty version folder exercises degraded cache detection.
+    fs.rmdirSync(cache);
+    fs.cpSync(plugin, cache, payloadCopyOptions(plugin));
+  };
+  return { directory, codexHome, cache, run, populate };
 }
 
 test("doctor verifies cache contents instead of a directory version label", (t) => {
   const f = fixture(t);
   assert.equal(f.run().checks.find((item) => item.id === "plugin-cache").status, "DEGRADED");
-  fs.cpSync(plugin, f.cache, { recursive: true });
+  f.populate();
   assert.equal(f.run().checks.find((item) => item.id === "plugin-cache").status, "PASS");
   fs.appendFileSync(path.join(f.cache, "skills/resume/scripts/run-state.mjs"), "\n// stale payload\n");
   assert.equal(f.run().checks.find((item) => item.id === "plugin-cache").status, "DEGRADED");
@@ -38,7 +44,7 @@ test("doctor verifies cache contents instead of a directory version label", (t) 
 
 test("one valid cache cannot hide a damaged copy from another marketplace", (t) => {
   const f = fixture(t);
-  fs.cpSync(plugin, f.cache, { recursive: true });
+  f.populate();
   fs.mkdirSync(path.join(f.codexHome, "plugins/cache/other/hehehe", version), { recursive: true });
   const check = f.run().checks.find((item) => item.id === "plugin-cache");
   assert.equal(check.status, "DEGRADED");

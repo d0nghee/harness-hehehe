@@ -1,3 +1,4 @@
+import { payloadCopyOptions } from "../lib/payload-copy.mjs";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import {
@@ -322,7 +323,7 @@ test("project install rejects a bundle that differs from the skill catalog", asy
   const sourceRoot = await temporaryDirectory("hehehe-invalid-bundle-");
   const invalidSource = path.join(sourceRoot, "hehehe");
   const projectDir = await temporaryDirectory("hehehe-invalid-bundle-project-");
-  await cp(sourcePluginDir, invalidSource, { recursive: true });
+  await cp(sourcePluginDir, invalidSource, payloadCopyOptions(sourcePluginDir));
   await rm(path.join(invalidSource, "skills", "review"), { recursive: true, force: true });
 
   await assert.rejects(
@@ -335,7 +336,7 @@ test("an interrupted project install is resumable without claiming skills are un
   const sourceRoot = await temporaryDirectory("hehehe-interrupted-bundle-");
   const interruptedSource = path.join(sourceRoot, "hehehe");
   const projectDir = await temporaryDirectory("hehehe-interrupted-project-");
-  await cp(sourcePluginDir, interruptedSource, { recursive: true });
+  await cp(sourcePluginDir, interruptedSource, payloadCopyOptions(sourcePluginDir));
   const blocker = path.join(interruptedSource, "skills", "resume", "templates");
   await writeFile(blocker, "blocks the bundled template directory");
 

@@ -37,13 +37,15 @@ The root baseline remains unchanged until step 6 is explicitly approved. The bas
 
 The committed policy protects only what the gate itself trusts: the verification and release policies, `scripts/**` (the syntax check and release tooling), the workflows, and `plugins/hehehe/skills/resume/scripts/**` (the gate implementation). A change to any of these needs exact-head approval through `HEHEHE_VERIFICATION_APPROVED_HEAD`.
 
-Tests and `package.json` are deliberately not protected, so an ordinary pull request that adds or edits tests is decided by the required checks alone. Two things stand in for path protection there: the owner reads the test diff before merging, and the `tests` check fails when fewer than 250 tests run, which catches wholesale deletion but not a single weakened assertion. Lowering that number is a policy change and therefore protected.
+The committed policy excludes tests and `package.json` from protected paths and requires at least 250 tests. The owner still reviews individual assertions. The externally pinned policy governs each run. If that policy protects existing tests or `package.json`, edits to those files require approval for the exact candidate even when the checkout contains a different policy.
 
 ## Existing task migration
 
 New default task branches include a hash of the complete identity. Continue an older task by passing its existing `--branch` explicitly. For an existing branch, `base_commit` is its actual starting HEAD; `requested_base_commit` records the requested base separately. Selecting `--base main` does not reset an existing branch. Runtime identity is now computed from the canonical Git common directory and selected branch, so calling from another checkout does not change it. Before adopting a newly generated runtime label for an already running task, read its recorded port, database and Compose names; preserve existing resources until their task owner intentionally migrates them. The planner never starts services or renames databases.
 
 ## Installation and browser diagnosis
+
+On Windows, a recursive copy may encounter a virtual child entry that the parent directory listing omits. The installer skips it only if the metadata lookup also returns `ENOTSUP`. A listed file, an inaccessible directory or a different error still blocks the copy. Inspect the failing path before retrying. The installer does not delete the source entry.
 
 Doctor compares cached files with the selected source, rather than trusting the cache version directory. A modified working source can therefore correctly report a difference from the installed released plugin. Updating source does not silently update installed plugins or publish npm versions.
 
