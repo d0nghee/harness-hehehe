@@ -6,6 +6,13 @@
 
 아이디어 정리부터 구현, 브라우저 테스트, 출시 전 점검까지 하나의 흐름으로 연결하며 중단된 작업은 실행 상태를 기록해 이어서 진행할 수 있습니다.
 
+## 0.5.0에서 달라진 점
+
+- **작은 수정**은 기존 검증·격리 요건을 확인한 뒤 필요한 단계의 지침만 읽습니다. 안전한 국소 버그는 실행 폴더 없이 재현부터 테스트와 리뷰까지 진행합니다.
+- **반복 검사**는 같은 실행에서 입력과 환경이 일치할 때만 선택적 Node.js 구문 검사와 테스트의 성공 결과를 최대 5분간 재사용합니다. 동시에 들어온 같은 요청은 한 번 실행하고 실패하면 다음 요청에서 재시도합니다. 필수 검사와 사용자가 요청한 검사는 매번 직접 실행합니다.
+
+두 도구를 함께 쓴다면 [빠른 시작](#빠른-시작)의 전역 설치 명령을 각각 실행하고 새 세션을 여세요. Codex에는 스킬 24개, Claude Code에는 Codex 전용 `doctor`를 제외한 23개가 설치됩니다.
+
 ## 주요 기능
 
 - **Codex와 Claude Code 지원**: 같은 스킬을 두 도구에 각각 한 줄로 설치하며, 설치한 쪽의 에이전트가 주 실행자
@@ -79,7 +86,8 @@ $hehehe:full-resolve 사용자 프로필 편집 기능을 구현하고 검증해
 
 | 범위 | 명령 | 플러그인 위치 | 동작 |
 |---|---|---|---|
-| 사용자 전역 | `npx harness-hehehe install --global` | `~/plugins/hehehe` | 개인 마켓플레이스 등록 후 자동 활성화 |
+| Claude Code 전역 | `npx harness-hehehe install --claude` | `~/.claude/hehehe-marketplace/hehehe` | Claude Code에 등록하고 활성화 |
+| Codex 전역 | `npx harness-hehehe install --global` | `~/plugins/hehehe` | 개인 마켓플레이스 등록 후 자동 활성화 |
 | 현재 프로젝트 | `npx harness-hehehe install --project .` | `<project>/.agents/skills/hehehe-*` | 해당 프로젝트에서만 기본 로드 |
 | 지정 프로젝트 | `npx harness-hehehe install --project <path>` | `<path>/.agents/skills/hehehe-*` | 지정한 프로젝트에서만 기본 로드 |
 
@@ -235,8 +243,10 @@ main이나 후보가 달라졌거나 검증 결과가 오래되면 병합을 차
 
 ```text
 harness-hehehe install --global [--dry-run]
+harness-hehehe install --claude [--dry-run]
 harness-hehehe install --project [path] [--dry-run] [--confirm-legacy-removal <absolute-path>]
 harness-hehehe uninstall --global [--dry-run]
+harness-hehehe uninstall --claude [--dry-run]
 harness-hehehe uninstall --project [path] [--dry-run] [--confirm-legacy-removal <absolute-path>]
 harness-hehehe profile [path] [--json] [--write]
   [--config path] [--allow-downgrade]
@@ -275,10 +285,11 @@ npx harness-hehehe install --project . --dry-run
 
 ```bash
 npx harness-hehehe@latest install --global
+npx harness-hehehe@latest install --claude
 npx harness-hehehe@latest install --project .
 ```
 
-업데이트 후 Codex를 재시작하거나 새 스레드를 시작하세요.
+사용하는 설치 범위의 명령만 실행하고 Codex 또는 Claude Code에서 새 세션을 시작하세요.
 
 설치 설정 JSON은 기존 파일을 먼저 지우지 않고 원자 교체하므로 갱신 실패 시 원본이 유지됩니다. 설치 폴더 교체 후 원상 복구까지 실패하면 오류에 표시된 백업 경로를 보존합니다. 해당 백업은 재설치가 성공해도 자동 삭제하지 않으며, 복원할 때는 현재 대상의 파일을 먼저 확인해야 합니다.
 
@@ -286,6 +297,7 @@ npx harness-hehehe@latest install --project .
 
 ```bash
 npx harness-hehehe uninstall --global
+npx harness-hehehe uninstall --claude
 npx harness-hehehe uninstall --project .
 ```
 
@@ -324,6 +336,6 @@ hehehe 스킬은 내부적으로 영어로 추론하고 사용자에게 보내�
 
 ## 업데이트 내역
 
-**개발 후보 v0.5.0 · 배포 버전 v0.4.0** · [버전별 업데이트 보기](https://github.com/d0nghee/harness-hehehe/releases) · [전체 변경 기록](CHANGELOG.md)
+**v0.5.0** · [최신 공개 릴리스](https://github.com/d0nghee/harness-hehehe/releases/latest) · [전체 변경 기록](CHANGELOG.md)
 
 저장소 main의 변경과 실제 배포 버전은 따로 확인합니다. 이 저장소의 `npm run release:plan`은 미배포 변경과 다음 릴리스에 필요한 작업을 보여줍니다. main 푸시는 검증과 계획 확인만 수행하며, npm·GitHub Release 게시는 정확한 후보와 배포 파일을 승인한 뒤 실행합니다. 로컬 구현만 요청한 작업은 릴리스 대기로 남깁니다. [릴리스 절차](docs/runbooks/releases.md)

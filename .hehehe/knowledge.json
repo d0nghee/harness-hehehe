@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T00:11:16.313Z",
+  "updated_at": "2026-12-22T00:38:21.643Z",
   "documents": [
     {
       "path": "docs/architecture/overview.md",
@@ -85,8 +85,8 @@
         "plugins/hehehe/skills/resume/references/release-delivery.md",
         "plugins/hehehe/skills/resume/references/verification-policy.md"
       ],
-      "last_verified": "2026-12-22T00:11:16.312Z",
-      "source_fingerprint": "227b7b7f0b07594c4c1751bc537308ba222b55ea7da1c2f38cf3d41562651c9f"
+      "last_verified": "2026-12-22T00:38:21.641Z",
+      "source_fingerprint": "a08e4e59a8f3340457d6ec0215cf0173f9b59b972ce887c6581e5520830087ad"
     },
     {
       "path": "docs/runbooks/releases.md",

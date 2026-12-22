@@ -6,6 +6,13 @@ hehehe is a development workflow plugin in which a lead agent owns planning, imp
 
 It connects everything from shaping an idea through implementation, browser testing, and pre-release checks into a single workflow. Interrupted work can be resumed by recording its run state.
 
+## What changed in 0.5.0
+
+- **Small fixes.** After checking verification and isolation requirements, the agent reads guidance for the current phase. Safe local bugs can go through reproduction, repair, tests and review without creating a run directory.
+- **Repeated checks.** Within one active run, optional Node.js syntax checks and tests can reuse a pass for up to five minutes when inputs and environment match. Concurrent requests share one attempt. The next request retries a failure. Required and user-requested checks always run directly.
+
+To use both tools, run both user-wide install commands in [Quick Start](#quick-start) and open new sessions. Codex gets 24 skills. Claude Code gets 23, excluding the Codex-only `doctor`.
+
 ## Key Features
 
 - **Codex and Claude Code**: Install the same skills into either tool with one command each; the agent of the tool you install into becomes the lead
@@ -75,7 +82,8 @@ A repository that has not adopted a verification policy completes runs with no f
 
 | Scope | Command | Plugin Location | Behavior |
 |---|---|---|---|
-| All projects for the current user | `npx harness-hehehe install --global` | `~/plugins/hehehe` | Registers the personal marketplace entry and enables it automatically |
+| Claude Code, current user | `npx harness-hehehe install --claude` | `~/.claude/hehehe-marketplace/hehehe` | Registers and enables the Claude Code plugin |
+| Codex, current user | `npx harness-hehehe install --global` | `~/plugins/hehehe` | Registers the personal marketplace entry and enables it automatically |
 | Current project | `npx harness-hehehe install --project .` | `<project>/.agents/skills/hehehe-*` | Loaded by default only in the current project |
 | Specified project | `npx harness-hehehe install --project <path>` | `<path>/.agents/skills/hehehe-*` | Loaded by default only in the specified project |
 
@@ -225,8 +233,10 @@ Changed main/candidate identities or stale evidence block merge. Success require
 
 ```text
 harness-hehehe install --global [--dry-run]
+harness-hehehe install --claude [--dry-run]
 harness-hehehe install --project [path] [--dry-run] [--confirm-legacy-removal <absolute-path>]
 harness-hehehe uninstall --global [--dry-run]
+harness-hehehe uninstall --claude [--dry-run]
 harness-hehehe uninstall --project [path] [--dry-run] [--confirm-legacy-removal <absolute-path>]
 harness-hehehe profile [path] [--json] [--write]
   [--config path] [--allow-downgrade]
@@ -271,10 +281,11 @@ Run the same installation command again to replace the current installation with
 
 ```bash
 npx harness-hehehe@latest install --global
+npx harness-hehehe@latest install --claude
 npx harness-hehehe@latest install --project .
 ```
 
-After updating, restart Codex or start a new thread.
+Run only the commands for your installation scopes, then open a new Codex or Claude Code session.
 
 Installer settings JSON is atomically replaced without first removing the original. A failed commit leaves the previous settings intact. If plugin-directory replacement and rollback both fail, the error identifies the preserved backup. A later successful reinstall does not delete that separate backup; inspect the current target before restoring it manually.
 
@@ -282,6 +293,7 @@ Installer settings JSON is atomically replaced without first removing the origin
 
 ```bash
 npx harness-hehehe uninstall --global
+npx harness-hehehe uninstall --claude
 npx harness-hehehe uninstall --project .
 ```
 
@@ -320,6 +332,6 @@ To apply the same rule to general Codex conversations, add the following to your
 
 ## Release Notes
 
-**Candidate v0.5.0 · Published v0.4.0** · [Browse releases](https://github.com/d0nghee/harness-hehehe/releases) · [Full changelog (Korean)](CHANGELOG.md)
+**v0.5.0** · [Latest published release](https://github.com/d0nghee/harness-hehehe/releases/latest) · [Full changelog (Korean)](CHANGELOG.md)
 
 Changes on main and published versions have separate status. In this repository, `npm run release:plan` reports pending package changes and release preparation gaps. A main push runs validation and planning; npm and GitHub Release publication require approval of the exact candidate and package. Local-only work can remain release-pending. See the [release procedure](docs/runbooks/releases.md).
