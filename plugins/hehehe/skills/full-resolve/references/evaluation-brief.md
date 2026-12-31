@@ -104,13 +104,15 @@ Follow this only when the user asked for an independent evaluation or cross-veri
 
 ## Round history
 
+One independent evaluation request counts as one round when its result arrives. A requested re-evaluation starts a new round. Multiple findings or duplicate reports for one request still count as one round. Exclude self-review, edits and test reruns.
+
 The lead appends one short row per affected area and review round to the existing `checks.md`. Read prior rows when resuming. Keep past results and use the same area even if the symptom, ID or cause label changes.
 
 | Round | Area and IDs | Confirmed failure and reproduction | Failed rounds in area | Change and evidence | Next decision |
 | --- | --- | --- | --- | --- | --- |
 | 2 | Calculation / E1, E2 | Decimal sums outside agreed tolerance | 2 | Shared conversion path, boundary tests pending | Investigate both callers |
 
-Count an area once per round with a confirmed in-scope failure, including nonconsecutive rounds. A passing round does not erase past failures. Keep inconclusive results and out-of-scope discoveries visible without counting them.
+Count an area once per round with a confirmed in-scope failure, including nonconsecutive rounds. A passing round does not erase past failures. Keep inconclusive results and out-of-scope discoveries visible without counting them. The lead must carry out-of-scope findings into a separate section of the final report and user reply, even on a pass. Flag urgent risks immediately.
 
 1. On the first failure in an area, reproduce the counterexample, fix its cause and retain a regression check.
 2. On the second failed round, identify the common cause, affected paths and tests covering the input class before another evaluation. Record the evidence.
