@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T00:38:21.643Z",
+  "updated_at": "2026-12-31T03:02:10.450Z",
   "documents": [
     {
       "path": "docs/architecture/overview.md",
@@ -65,8 +65,8 @@
         "tests/adaptive-workflow.test.mjs",
         "tests/review-guidance.test.mjs"
       ],
-      "last_verified": "2026-12-22T00:10:59.880Z",
-      "source_fingerprint": "65e64f71191f861c133b3eeb5d1df4f49af6dd5bac2ecae547884b4bfd032436"
+      "last_verified": "2026-12-31T03:02:10.448Z",
+      "source_fingerprint": "2da243b1955f4f703cca60a649a9a97e3cf3008878e9badad055995fe0455190"
     },
     {
       "path": "docs/README.md",
