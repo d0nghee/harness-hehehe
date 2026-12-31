@@ -6,10 +6,15 @@ hehehe is a development workflow plugin in which a lead agent owns planning, imp
 
 It connects everything from shaping an idea through implementation, browser testing, and pre-release checks into a single workflow. Interrupted work can be resumed by recording its run state.
 
-## What changed in 0.5.0
+## What changed in 0.5.1
 
-- **Small fixes.** After checking verification and isolation requirements, the agent reads guidance for the current phase. Safe local bugs can go through reproduction, repair, tests and review without creating a run directory.
-- **Repeated checks.** Within one active run, optional Node.js syntax checks and tests can reuse a pass for up to five minutes when inputs and environment match. Concurrent requests share one attempt. The next request retries a failure. Required and user-requested checks always run directly.
+The independent evaluation workflow now defines when to stop repeated repairs and ask the user how to proceed.
+
+- **Before implementation**, define supported inputs, expected outputs and errors, tolerance and exclusions for each criterion.
+- **For each re-evaluation**, start a fresh conversation. Try independently chosen inputs first, then replay earlier failures.
+- **After two failed rounds in the same area**, investigate the common cause and affected paths. On the third, stop automatic repairs and ask the user how to proceed.
+
+Each independent evaluation counts as one round when its result arrives. Self-review and test reruns do not count. See the [evaluation brief and round history](plugins/hehehe/skills/full-resolve/references/evaluation-brief.md).
 
 To use both tools, run both user-wide install commands in [Quick Start](#quick-start) and open new sessions. Codex gets 24 skills. Claude Code gets 23, excluding the Codex-only `doctor`.
 
@@ -28,7 +33,7 @@ To use both tools, run both user-wide install commands in [Quick Start](#quick-s
 - **Parallel resolution with subagents**: Distribute independent tasks to subagents, then have the lead agent integrate and verify their work
 - **Real browser testing**: Use the in-app browser to click, type, check network and console errors, and inspect responsive layouts
 - **Opt-in completion gate**: In repositories that adopted a verification policy, execute a reviewed commit's mandatory checks and block completion for failed, missing, expired, or source-stale evidence. Other repositories complete after recording the project's own check results
-- **Evaluation brief**: After a feature is implemented, write a self-contained instruction that an independent evaluator agent, which has not seen the conversation, can follow as written. Whether to hand it off is left to the user or to an orchestrator such as Agent Deck
+- **Evaluation brief** — Record the agreed scope and reproducible checks in the run directory. Small features get a brief on request. The user or orchestrator decides whether to start an independent evaluation.
 - **Run-state recovery**: Preserve progress in `.hehehe/runs/` and resume from the point of interruption
 - **Repository knowledge system**: Automatically initialize, synchronize, and verify a short `AGENTS.md`, indexed project docs, architecture maps, and source fingerprints
 - **Drift and garbage collection**: Periodically audit churn, size, and structural drift, prove deletion candidates, and prepare one focused maintenance change or PR
@@ -332,6 +337,6 @@ To apply the same rule to general Codex conversations, add the following to your
 
 ## Release Notes
 
-**v0.5.0** · [Latest published release](https://github.com/d0nghee/harness-hehehe/releases/latest) · [Full changelog (Korean)](CHANGELOG.md)
+Repository version **v0.5.1** · [Latest published release](https://github.com/d0nghee/harness-hehehe/releases/latest) · [Full changelog (Korean)](CHANGELOG.md)
 
 Changes on main and published versions have separate status. In this repository, `npm run release:plan` reports pending package changes and release preparation gaps. A main push runs validation and planning; npm and GitHub Release publication require approval of the exact candidate and package. Local-only work can remain release-pending. See the [release procedure](docs/runbooks/releases.md).
