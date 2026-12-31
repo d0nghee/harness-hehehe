@@ -4,6 +4,14 @@
 
 ## Expected Behavior
 
+Before implementation, give each criterion a stable ID and area. Keep its guarantees beside it. Use N/A where precision does not apply. Clarify any boundary that would change the verdict with the user.
+
+| ID | Area | Supported inputs | Expected output and errors | Precision or tolerance | Exclusions | Observable check |
+| --- | --- | --- | --- | --- | --- | --- |
+| E1 | | | | | | |
+
+Keep the original wording when a change is proposed. Record the reason and the user's decision in `checks.md` before applying a different standard.
+
 ## In Scope
 
 ## Out of Scope
